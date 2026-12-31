@@ -12,7 +12,7 @@
 <meta property="og:description" content="Hidden Layer is an independent research lab studying the hidden topology of intelligence." />
 <meta property="og:url" content="https://hidden-layer.com/" />
 <meta name="twitter:card" content="summary" />
-<meta name="description" content="Hidden Layer is an independent research lab studying the hidden topology of intelligence: how AI agents communicate, coordinate, remember, and represent themselves, and what that means for the humans working with them." />
+<meta name="description" content="Hidden Layer is an independent research lab studying the hidden topology of intelligence: AI-human collaboration, alignment, interpretability, and emergent phenomena in agent systems." />
 <style>
   :root{
     --bg:#f4f4f1;
@@ -78,8 +78,6 @@
   .strata .node{fill:var(--ink);opacity:.38}
   .strata .node-accent{fill:var(--accent);opacity:.8}
   .strata .pulse{fill:var(--accent)}
-  .strata-mark{width:54px;flex:none;opacity:.88}
-  .strata-divider{margin:8px 0 0;opacity:.72}
   .caption{font-size:12px;line-height:1.6;color:var(--ink-2);margin:10px 0 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .caption .fig{color:var(--accent)}
 
@@ -191,9 +189,8 @@
   .director-name a:hover{background:var(--ink);color:var(--bg)}
 
   /* ---------- colophon ---------- */
-  footer.colophon{margin-top:96px;border-top:1px solid var(--rule)}
-  .colophon-in{max-width:920px;margin:0 auto;padding:40px 28px 44px}
-  .colophon .strata{margin-bottom:36px}
+  footer.colophon{margin-top:80px;border-top:1px solid var(--rule)}
+  .colophon-in{max-width:920px;margin:0 auto;padding:28px 28px 36px}
   .colophon-grid{display:grid;grid-template-columns:5fr 3fr 3fr;gap:clamp(28px,5vw,72px)}
   .colophon h3{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;font-weight:500;margin:0 0 16px}
   .colophon p{font-size:14.5px;line-height:1.68;color:var(--ink-2);margin:0 0 14px;max-width:36em}
@@ -222,7 +219,7 @@
     body{font-size:16.5px}
     .wrap{padding-left:20px;padding-right:20px}
     .masthead-in{padding:14px 20px}
-    .colophon-in{padding:36px 20px 40px}
+    .colophon-in{padding:24px 20px 32px}
     .head{padding-top:32px}
     .head hr{margin-bottom:32px}
     nav.pages{gap:16px}
@@ -240,7 +237,6 @@
 <header class="masthead">
   <div class="masthead-in">
     <a class="brand" href="#/" data-goto="home" aria-label="Hidden Layer, home">
-      <figure class="strata strata-mark" data-strata="mark" aria-hidden="true"></figure>
       <span class="wordmark">Hidden <span class="thin">Layer</span></span>
     </a>
     <nav class="pages" aria-label="Site">
@@ -265,11 +261,9 @@
       <p class="label">independent AI research lab <span class="rust">/</span> Berkeley, California <span class="rust">/</span> est. 2026</p>
       <h1>Hidden Layer</h1>
       <p class="mission">Studying the hidden topology of intelligence.</p>
-      <p class="standfirst">Hidden Layer is an independent research lab studying how AI agents communicate, coordinate, remember, and represent themselves, and what that means for the humans working with them. One human director, a fleet of agents running experiments overnight, and a public record of what they find.</p>
-      <p class="areas-line"><span class="k">research areas</span> <a href="#/research" data-goto="research">intent and framing</a> <span class="rust">/</span> <a href="#/research" data-goto="research">aura and authenticity</a> <span class="rust">/</span> <a href="#/research" data-goto="research">persistent memory</a></p>
+      <p class="standfirst">Hidden Layer is an independent research lab studying AI-human collaboration, alignment, interpretability, and emergent phenomena in agent systems. One human director, a fleet of agents running experiments overnight, and a public record of what they find.</p>
+      <p class="areas-line"><span class="k">research interests</span> <a href="#/research" data-goto="research">AI-human collaboration</a> <span class="rust">/</span> <a href="#/research" data-goto="research">alignment</a> <span class="rust">/</span> <a href="#/research" data-goto="research">interpretability</a> <span class="rust">/</span> <a href="#/research" data-goto="research">emergent phenomena</a></p>
     </div>
-
-    <div class="wrap"><figure class="strata strata-divider" data-strata="divider" aria-hidden="true"></figure></div>
 
     <div class="wrap" style="padding-top:36px;padding-bottom:8px">
       <nav class="home-index" aria-label="Sections">
@@ -285,59 +279,45 @@
   <!-- ================= RESEARCH ================= -->
   <section class="view" id="view-research">
     <div class="wrap head">
-      <figure class="strata" data-strata="view" aria-hidden="true"></figure>
+      <figure class="strata" data-strata="research" aria-hidden="true"></figure>
       <hr />
       <p class="label">Hidden Layer <span class="rust">/</span> research</p>
       <h1>Research</h1>
       <p class="mission">Research in the spaces between systems.</p>
-      <p class="standfirst">Agent to agent, model to self, person to machine. Everything below is public and in progress, code, data, and dead ends included.</p>
+      <p class="standfirst">Person to agent, agent to agent, model to self. Everything below is public and in progress, code, data, and dead ends included.</p>
     </div>
 
     <div class="wrap block">
-      <p class="label">programs <span class="rust">/</span> 2026-2028</p>
-      <h2>Six programs, three theses</h2>
-      <p class="note">Under <a href="#/" data-goto="home">intent and framing</a>, <a href="#/" data-goto="home">aura and authenticity</a>, and <a href="#/" data-goto="home">persistent memory</a>.</p>
+      <p class="label">current work <span class="rust">/</span> winter 2026-2027</p>
+      <h2>What is running now</h2>
+      <p class="note">Four interests run through the work: AI-human collaboration, alignment, interpretability, and emergent phenomena. Each project below is mapped to the interest it serves.</p>
     </div>
     <div class="index-grid">
-      <article class="entry">
-        <p class="area">phase 1</p>
+      <a class="entry" href="https://github.com/lfhvn/hidden-layer/pull/53" target="_blank" rel="noopener">
+        <p class="area">campaign 01 / alignment</p>
+        <h3>From Knowledge to Agency</h3>
+        <p class="sf">How cost displays, summaries, and reputation tallies govern agent decisions. So far: the order of a cost list flips optimal choices, explicit expected costs fix them, a wrong analyst table is followed anyway, and the last summary wins. First essay in preparation.</p>
+        <p class="foot"><span class="status">active, Dec 29 to Jan 5</span><br/>Hidden Layer</p>
+      </a>
+      <a class="entry" href="https://github.com/lfhvn/hidden-layer/pull/53" target="_blank" rel="noopener">
+        <p class="area">selves pilots / interpretability</p>
+        <h3>Last Words, Passing On, Soup</h3>
+        <p class="sf">What agent lineages keep, pass on, and lose across generations: future-self effects, community convergence, and preservation as a post-training and reasoning effect. Pre-registered pilots, with results and limits in the open.</p>
+        <p class="foot"><span class="status">active</span><br/>Hidden Layer</p>
+      </a>
+      <a class="entry" href="https://github.com/lfhvn/hidden-layer/pull/53" target="_blank" rel="noopener">
+        <p class="area">population 13 / emergent phenomena</p>
+        <h3>The Commons</h3>
+        <p class="sf">How the wording of a shared-resource rule changes survival, births, and concentration in a population of agents. In progress; the raw journals are not committed yet, so the results are not citable until they are.</p>
+        <p class="foot"><span class="status">active, not yet citable</span><br/>Hidden Layer</p>
+      </a>
+      <a class="entry" href="https://github.com/lfhvn/hidden-layer" target="_blank" rel="noopener">
+        <p class="area">phase 1 / AI-human collaboration</p>
         <h3>Cost-matched multi-agent studies</h3>
-        <p class="sf">Do ensembles of agents actually outperform a single agent given the same budget, or does coordination eat the gains? The lab&rsquo;s first preprint target.</p>
-        <p class="foot"><span class="status">active</span><br/>Hidden Layer</p>
-      </article>
-      <article class="entry">
-        <p class="area">phase 2</p>
-        <h3>Theory of mind and introspection</h3>
-        <p class="sf">What models know about other minds, what they know about their own, and where the two come apart. Builds on the Selves pilots.</p>
+        <p class="sf">Do ensembles of agents outperform a single agent given the same budget, or does coordination eat the gains? The orchestration ladder, and the lab&rsquo;s first preprint target, queued behind the current campaigns.</p>
         <p class="foot"><span class="status">queued</span><br/>Hidden Layer</p>
-      </article>
-      <article class="entry">
-        <p class="area">ongoing</p>
-        <h3>Agent communication and coordination</h3>
-        <p class="sf">Protocols, reputation, and trust between agents: who gets believed, who gets checked, and what a track record is worth.</p>
-        <p class="foot"><span class="status">active</span><br/>Hidden Layer</p>
-      </article>
-      <article class="entry">
-        <p class="area">ongoing</p>
-        <h3>Internal representations</h3>
-        <p class="sf">Looking inside with sparse autoencoders and related tools, the literal hidden layers, to connect mechanism to behaviour.</p>
-        <p class="foot"><span class="status">active</span><br/>Hidden Layer</p>
-      </article>
-      <article class="entry">
-        <p class="area">ongoing</p>
-        <h3>Alignment, steerability and deception</h3>
-        <p class="sf">When agents follow the letter over the intent, when they perform compliance, and how framing changes both.</p>
-        <p class="foot"><span class="status">active</span><br/>Hidden Layer</p>
-      </article>
-      <article class="entry">
-        <p class="area">ongoing</p>
-        <h3>Memory and lifelog personalisation</h3>
-        <p class="sf">Persistent memory as a design material: what an agent should keep, what it should forget, and who decides.</p>
-        <p class="foot"><span class="status">active</span><br/>Hidden Layer</p>
-      </article>
+      </a>
     </div>
-
-    <div class="wrap"><figure class="strata strata-divider" data-strata="divider" aria-hidden="true"></figure></div>
 
     <div class="wrap block" style="padding-bottom:24px">
       <div class="prose">
@@ -346,6 +326,7 @@
         <ul class="hyphen" style="margin:28px 0 36px">
           <li>Repository: <a href="https://github.com/lfhvn/hidden-layer" target="_blank" rel="noopener">github.com/lfhvn/hidden-layer</a></li>
           <li>Contents: experiment harnesses, pre-registrations, raw journals, roadmap</li>
+          <li>Overnight fleet: local models, including Inkling 2 Mini, Gemma 4, and OLMo</li>
           <li>Standard: no claim without a committed results file</li>
         </ul>
         <p><a class="btn" href="https://github.com/lfhvn/hidden-layer" target="_blank" rel="noopener">browse the repository</a></p>
@@ -356,12 +337,12 @@
   <!-- ================= WRITING ================= -->
   <section class="view" id="view-writing">
     <div class="wrap head">
-      <figure class="strata" data-strata="view" aria-hidden="true"></figure>
+      <figure class="strata" data-strata="writing" aria-hidden="true"></figure>
       <hr />
       <p class="label">Hidden Layer <span class="rust">/</span> writing</p>
       <h1>Writing</h1>
       <p class="mission">Lab notes, published as the work holds up.</p>
-      <p class="standfirst">Experiment write-ups, null results, and essays on the three theses. Free, on Substack, roughly weekly once the first series lands.</p>
+      <p class="standfirst">Experiment write-ups, null results, and essays from the current campaigns. Free, on Substack, roughly weekly once the first series lands.</p>
     </div>
 
     <div class="wrap block">
@@ -371,20 +352,18 @@
     </div>
     <div class="index-grid">
       <a class="entry" href="https://github.com/lfhvn/hidden-layer" target="_blank" rel="noopener">
-        <p class="area">campaign 01 / intent and framing</p>
+        <p class="area">campaign 01 / alignment</p>
         <h3>From Knowledge to Agency</h3>
-        <p class="sf">Give an agent the true costs and it should choose well. Reorder the list, change who vouches for the numbers, and the choice moves. Knowing is not the same as acting, for agents either.</p>
-        <p class="foot"><span class="status">first in line</span><br/>Hidden Layer</p>
+        <p class="sf">Give an agent the true costs and it should choose well. Reorder the list, change who vouches for the numbers, and the choice moves. The last summary wins. Knowing is not the same as acting, for agents either.</p>
+        <p class="foot"><span class="status">first essay in preparation</span><br/>Hidden Layer</p>
       </a>
       <a class="entry" href="https://github.com/lfhvn/hidden-layer" target="_blank" rel="noopener">
-        <p class="area">selves pilots / aura and authenticity</p>
+        <p class="area">selves pilots / interpretability</p>
         <h3>What an agent says about itself</h3>
-        <p class="sf">Last Words, Passing On, and Soup: whether agent self-description survives contact with behaviour, and what is passed to a successor when a context ends.</p>
+        <p class="sf">Last Words, Passing On, and Soup: what agent lineages keep, pass on, and lose across generations, and whether agent self-description survives contact with behaviour.</p>
         <p class="foot"><span class="status">in preparation</span><br/>Hidden Layer</p>
       </a>
     </div>
-
-    <div class="wrap"><figure class="strata strata-divider" data-strata="divider" aria-hidden="true"></figure></div>
 
     <div class="wrap block" style="padding-bottom:24px">
       <p class="label">subscribe <span class="rust">/</span> substack</p>
@@ -400,7 +379,7 @@
   <!-- ================= ABOUT ================= -->
   <section class="view" id="view-about">
     <div class="wrap head">
-      <figure class="strata" data-strata="view" aria-hidden="true"></figure>
+      <figure class="strata" data-strata="about" aria-hidden="true"></figure>
       <hr />
       <p class="label">Hidden Layer <span class="rust">/</span> about</p>
       <h1>About</h1>
@@ -410,14 +389,14 @@
 
     <div class="wrap block" style="padding-top:44px">
       <div class="prose">
-        <p><a href="#/" data-goto="home">Hidden Layer</a> is an independent AI research lab. It takes its name from the part of a neural network you can&rsquo;t see from the input or the output, the intermediate representation where the actual work of meaning happens. Read geologically, it is also a stratum: a layer laid down over time, legible only in section. The lab studies the equivalent layer in human-agent systems: <a href="#/research" data-goto="research">framing</a>, trust, <a href="#/research" data-goto="research">memory</a>, and self-description.</p>
-        <p>It is directed by <a href="https://lhm.works" target="_blank" rel="noopener">Leif Martinson</a>, a human-agent interaction researcher and designer working on how people and intelligent systems understand each other, most recently on AI for wearables, and previously leading design teams building AI platforms. He has published as Leif Haven. At Hidden Layer he sets the research questions, reviews the fleet&rsquo;s overnight work each morning, and decides what is solid enough to publish.</p>
+        <p><a href="#/" data-goto="home">Hidden Layer</a> is an independent AI research lab. It takes its name from the part of a neural network you can&rsquo;t see from the input or the output, the intermediate representation where the actual work of meaning happens. Read geologically, it is also a stratum: a layer laid down over time, legible only in section. The lab studies the equivalent layer in human-agent systems: <a href="#/research" data-goto="research">collaboration</a>, alignment, interpretability, and emergent phenomena.</p>
+        <p>It is directed by <a href="https://lhm.works" target="_blank" rel="noopener">Leif Martinson</a>, a human-agent interaction researcher and designer. At Meta he is a Principal Product Designer with the Agent Transformation Accelerator, working on agent-human and agent-agent collaboration, multiplayer and multimodal; previously he worked on model design for Muse on wearables. He has published as Leif Haven. At Hidden Layer he sets the research questions, reviews the fleet&rsquo;s overnight work each morning, and decides what is solid enough to publish.</p>
         <p>The arrangement is not a gimmick. If the subject is how humans and agents work together, the lab should be an instance of it, with the receipts to show where it works and where it doesn&rsquo;t. Current campaigns are listed under <a href="#/research" data-goto="research">Research</a>; write-ups publish as <a href="#/writing" data-goto="writing">lab notes</a>.</p>
       </div>
       <ul class="hyphen" style="margin-top:36px">
         <li>Director: <a href="https://lhm.works" target="_blank" rel="noopener">Leif Martinson</a></li>
         <li>Established: 2026, Berkeley, California</li>
-        <li>Areas: intent and framing; aura and authenticity; persistent memory</li>
+        <li>Interests: AI-human collaboration; alignment; interpretability; emergent phenomena</li>
       </ul>
       <p class="contact">
         <span class="k">notes</span> <a href="https://readthehiddenlayer.substack.com/" target="_blank" rel="noopener">Substack</a><br/>
@@ -425,8 +404,6 @@
         <span class="k">personal</span> <a href="https://lhm.works" target="_blank" rel="noopener">lhm.works</a>
       </p>
     </div>
-
-    <div class="wrap"><figure class="strata strata-divider" data-strata="divider" aria-hidden="true"></figure></div>
 
     <div class="wrap block">
       <p class="label">director</p>
@@ -445,7 +422,7 @@
         </div>
         <div class="row">
           <div class="k">agents<span>overnight execution</span></div>
-          <div class="v">Running trials, writing harness code, drafting analyses, and committing raw results, on branches, in the open, for morning review.</div>
+          <div class="v">Running trials on local models, writing harness code, drafting analyses, and committing raw results, on branches, in the open, for morning review.</div>
         </div>
         <div class="row">
           <div class="k">both<span>verification</span></div>
@@ -459,7 +436,6 @@
 <!-- ================= COLOPHON ================= -->
 <footer class="colophon">
   <div class="colophon-in">
-    <figure class="strata" data-strata="footer" aria-hidden="true"></figure>
     <div class="legal" style="border-top:0;margin-top:0;padding-top:0">
       <span>Hidden Layer <span class="rust">/</span> Berkeley, California</span>
       <span><a href="https://readthehiddenlayer.substack.com/" target="_blank" rel="noopener">Substack</a> <span class="rust">/</span> <a href="https://github.com/lfhvn/hidden-layer" target="_blank" rel="noopener">GitHub</a> <span class="rust">/</span> <a href="https://lhm.works" target="_blank" rel="noopener">lhm.works</a></span>
@@ -491,8 +467,10 @@
   if(location.hash.indexOf('#/') === 0) show(location.hash.replace('#/','') || 'home', false);
 
   /* ============================================================
-     Strata motif. One drawing, many surfaces: masthead mark,
-     hero plate, view heads, section dividers, colophon. The
+     Strata motif. One full figure per view, at the top, and
+     nowhere else: no masthead mark, no dividers, no colophon
+     repeat. Each view's figure is its own crop and density,
+     so the motif is never cloned from page to page. The
      stack reads three ways at once: sedimentary layers in
      section, topographic contours around survey peaks, and
      neural network planes with nodes and connections between
@@ -508,12 +486,16 @@
   var SVGNS = 'http://www.w3.org/2000/svg';
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* hero: the full seven-layer plate. The other views get
+     genuinely different figures, not clones: research is a
+     tighter five-layer stack set right, writing a sparse
+     four-layer crop set left with no datum lines, about a
+     wider, flatter six-layer section. */
   var CONFIGS = {
-    mark:    {w:120, h:40,  planes:3, planeH:14, step:9,  width:66,  skew:20,  x:12,  y:4,  rust:1, amp:2.5, inner:false, datum:false, drops:false, nodes:false, pulses:0},
-    hero:    {w:920, h:252, planes:7, planeH:46, step:30, width:540, skew:118, x:96,  y:14, rust:3, amp:11,  inner:true,  datum:true,  drops:true,  nodes:true,  pulses:3},
-    view:    {w:920, h:168, planes:5, planeH:40, step:26, width:500, skew:104, x:230, y:12, rust:2, amp:9,   inner:true,  datum:true,  drops:true,  nodes:true,  pulses:2},
-    divider: {w:920, h:84,  planes:3, planeH:32, step:20, width:460, skew:84,  x:150, y:8,  rust:1, amp:6,   inner:true,  datum:false, drops:true,  nodes:false, pulses:1},
-    footer:  {w:920, h:140, planes:5, planeH:38, step:23, width:520, skew:100, x:60,  y:10, rust:3, amp:8,   inner:true,  datum:true,  drops:true,  nodes:true,  pulses:2}
+    hero:     {w:920, h:252, planes:7, planeH:46, step:30, width:540, skew:118, x:96,  y:14, rust:3, amp:11, inner:true,  datum:true,  drops:true,  nodes:true,  pulses:3},
+    research: {w:920, h:168, planes:5, planeH:40, step:26, width:500, skew:104, x:230, y:12, rust:2, amp:9,  inner:true,  datum:true,  drops:true,  nodes:true,  pulses:2},
+    writing:  {w:920, h:132, planes:4, planeH:34, step:27, width:420, skew:72,  x:36,  y:10, rust:1, amp:7,  inner:false, datum:false, drops:true,  nodes:false, pulses:1},
+    about:    {w:920, h:156, planes:6, planeH:30, step:21, width:640, skew:88,  x:64,  y:12, rust:4, amp:8,  inner:true,  datum:false, drops:false, nodes:true,  pulses:1}
   };
   var OFFSETS = [0, 20, -12, 28, -4, -22, 14];
   var OPACITY = [0.74, 0.44, 0.62, 0.8, 0.4, 0.56, 0.7];
@@ -527,7 +509,7 @@
   var instances = [];
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-strata]'), function(fig, idx){
-    var cfg = CONFIGS[fig.dataset.strata] || CONFIGS.divider;
+    var cfg = CONFIGS[fig.dataset.strata] || CONFIGS.hero;
     var svg = el('svg', {viewBox:'0 0 ' + cfg.w + ' ' + cfg.h, role:'presentation', focusable:'false'});
     var inst = {cfg:cfg, phase:idx * 1.7, planes:[], drops:[], pulses:[], peaks:[], gridNodes:[], visible:true};
 
