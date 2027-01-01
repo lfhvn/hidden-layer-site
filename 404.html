@@ -12,12 +12,12 @@
 <meta property="og:description" content="Hidden Layer is an independent research lab studying the hidden topology of intelligence." />
 <meta property="og:url" content="https://hidden-layer.com/" />
 <meta name="twitter:card" content="summary" />
-<meta name="description" content="Hidden Layer is an independent research lab studying the hidden topology of intelligence: AI-human collaboration, alignment, interpretability, and emergent phenomena in agent systems." />
+<meta name="description" content="Hidden Layer studies the hidden layer in the model and the hidden layer in the system around it: collaboration, trust, interaction, and the harness and stack." />
 <style>
   :root{
     --bg:#f4f4f1;
     --ink:#3d3d39;
-    --ink-2:#6f6f67;
+    --ink-2:#62625a;
     --rule:#d8d8d0;
     --accent:rgba(164,82,62,.88);
     --strata:rgba(58,58,54,.76);
@@ -25,12 +25,16 @@
     --plane-fill:rgba(244,244,241,.52);
     --cell-hover:#efefea;
     --embed-bg:#fafaf8;
+    --sheet:rgba(244,244,241,.52);
+    --expand:0;
+    --serif:Charter,"Bitstream Charter","Iowan Old Style",Georgia,serif;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
   }
   @media (prefers-color-scheme: dark){
     :root{
       --bg:#1d1d1b;
       --ink:#d6d6cc;
-      --ink-2:#9c9c93;
+      --ink-2:#a9a99f;
       --rule:#353531;
       --accent:rgba(205,140,120,.88);
       --strata:rgba(214,214,204,.7);
@@ -38,19 +42,25 @@
       --plane-fill:rgba(29,29,27,.52);
       --cell-hover:#232321;
       --embed-bg:#fafaf8;
+      --sheet:rgba(29,29,27,.52);
     }
   }
   *{box-sizing:border-box;border-radius:0 !important}
-  html{background:var(--bg)}
+  html{background:var(--bg);overflow-x:hidden;overflow-x:clip}
   body{
     margin:0;background:var(--bg);color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
-    font-size:17px;line-height:1.58;letter-spacing:-.006em;
+    overflow-x:hidden;overflow-x:clip;
+    font-family:var(--serif);
+    font-size:18px;line-height:1.66;letter-spacing:0;
     -webkit-font-smoothing:antialiased;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
-  .mono,h1,.label,.contact,nav.pages,.wordmark,.entry .area,.entry .foot,.caption,.legal{
-    font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  .mono,.label,.contact,nav.pages,.entry .area,.entry .foot,.legal,.dual .k,.work-row .meta{
+    font-family:var(--mono);
+  }
+  /* titles in mono, body in serif: a lab journal, not a terminal */
+  h1,.wordmark,.block > h2,.entry h3,.work-row .t,.method h3{
+    font-family:var(--mono);font-weight:500;letter-spacing:-.035em;
   }
   a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--link-rule);text-underline-offset:3px}
   a:visited{color:var(--ink)}
@@ -61,26 +71,57 @@
   p{margin:0 0 20px}
   .wrap{max-width:920px;margin:0 auto;padding-left:28px;padding-right:28px}
 
-  /* ---------- strata motif: sedimentary layers that are also topographic
-     contours and neural network planes, faint graphite on paper, one rust layer ---------- */
-  .strata{color:var(--strata);margin:0}
-  .strata svg{display:block;width:100%;height:auto;overflow:visible}
+  /* ---------- strata: the lhm.works flight, ported exactly.
+     Seven planes at fixed depths, the marked layer second
+     deepest, in rust here instead of slate teal. Each view has
+     one figure: the element reserves a contained band in the
+     flow under the head, and its drawing surface is a fixed
+     full-viewport layer behind the copy. Scrolling flies the
+     camera forward and slightly down through the layers, each
+     plane expanding past the edges and dissolving as it passes
+     (see the strata script). The veil is a soft paper wash
+     behind the text column that strengthens with flight depth,
+     keeping the copy legible without a visible box. */
+  .veil{
+    position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);
+    width:min(1120px,100%);z-index:1;pointer-events:none;
+    opacity:calc(var(--expand,0) * .62);
+    background:linear-gradient(90deg,transparent 0,var(--bg) 24%,var(--bg) 76%,transparent 100%);
+  }
+  header.masthead,footer.colophon,.wrap,.index-grid{position:relative;z-index:2}
+  .index-grid{background:var(--sheet)}
+  figure.strata{
+    position:relative;z-index:0;color:var(--strata);
+    margin:32px auto 0;width:min(864px,calc(100% - 56px));
+    height:clamp(152px,29vw,264px);
+    pointer-events:none;
+  }
+  figure.strata svg{
+    position:fixed;inset:0;display:block;width:100%;height:100%;overflow:hidden;
+  }
   .strata .plane{fill:var(--plane-fill);stroke:none}
-  .strata .sketch{fill:none;stroke:currentColor;stroke-width:.7;stroke-linecap:round;vector-effect:non-scaling-stroke}
-  .strata .sketch-ghost{fill:none;stroke:currentColor;stroke-width:.55;stroke-linecap:round;opacity:.2;vector-effect:non-scaling-stroke}
-  .strata .inner{fill:none;stroke:currentColor;stroke-width:.55;opacity:.18;vector-effect:non-scaling-stroke}
-  .strata .ring{fill:none;stroke:var(--strata);stroke-width:.55;opacity:.3;vector-effect:non-scaling-stroke}
-  .strata .ring-accent{fill:none;stroke:var(--accent);stroke-width:.55;opacity:.34;vector-effect:non-scaling-stroke}
-  .strata .datum{stroke:var(--ink-2);stroke-width:.55;opacity:.24;vector-effect:non-scaling-stroke}
-  .strata .drop{fill:none;stroke:var(--ink-2);stroke-width:.55;opacity:.2;vector-effect:non-scaling-stroke}
-  .strata .tick{stroke:var(--ink-2);stroke-width:.55;opacity:.42;vector-effect:non-scaling-stroke}
+  .strata .sketch{fill:none;stroke:currentColor;stroke-linejoin:round}
+  .strata .inner{fill:none;stroke:currentColor;opacity:.12}
+  .strata .ring{fill:none;stroke:var(--strata);opacity:.3}
+  .strata .ring-accent{fill:none;stroke:var(--accent);opacity:.34}
+  .strata .drop{fill:none;stroke:var(--ink-2)}
   .strata .accent{color:var(--accent)}
-  .strata .node{fill:var(--ink);opacity:.38}
-  .strata .node-accent{fill:var(--accent);opacity:.8}
+  .strata .node{fill:var(--ink);opacity:.5}
+  .strata .node-accent{fill:var(--accent);opacity:.9}
   .strata .pulse{fill:var(--accent)}
-  .caption{font-size:12px;line-height:1.6;color:var(--ink-2);margin:10px 0 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  .caption .fig{color:var(--accent)}
-
+  @media (max-width:560px){
+    figure.strata{width:calc(100% - 40px)}
+  }
+  /* Reduced motion: static contained figure in its band at the
+     top of the page, scrolling away with the copy. No flight,
+     no veil. */
+  @media (prefers-reduced-motion: reduce){
+    .veil{display:none}
+    figure.strata svg{
+      position:absolute;top:0;left:50%;transform:translateX(-50%);
+      width:100vw;height:100%;
+    }
+  }
   /* ---------- masthead ---------- */
   header.masthead{border-bottom:1px solid var(--rule)}
   .masthead-in{
@@ -89,55 +130,55 @@
   }
   .brand{display:flex;align-items:center;gap:14px;text-decoration:none}
   .brand:hover{background:none;color:var(--ink)}
-  .wordmark{font-size:15px;letter-spacing:-.01em;white-space:nowrap}
-  .wordmark .thin{color:var(--ink-2)}
-  nav.pages{display:flex;align-items:center;gap:clamp(14px,2.6vw,28px);font-size:13.5px;flex-wrap:wrap}
+  .wordmark{font-size:15.5px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+  .wordmark .thin{color:var(--ink-2);font-weight:400}
+  nav.pages{display:flex;align-items:center;gap:clamp(14px,2.6vw,28px);font-size:13px;flex-wrap:wrap}
   nav.pages button{color:var(--ink-2);padding:10px 0;min-height:44px}
   nav.pages button:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
   nav.pages button[aria-current="page"]{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:var(--accent)}
-  nav.pages .sep{color:var(--rule)}
-  nav.pages a{padding:10px 0}
-
   /* ---------- views and heads ---------- */
   .view{display:none}
   .view.on{display:block}
-  .head{padding-top:44px}
-  .head .strata{margin-bottom:8px}
-  .head hr{border:0;border-top:1px solid var(--rule);margin:0 0 40px}
+  .head{padding-top:52px}
   .label{font-size:13px;letter-spacing:.02em;color:var(--ink-2);margin:0 0 14px}
   .label .rust{color:var(--accent)}
-  h1{font-size:clamp(38px,6vw,58px);font-weight:400;letter-spacing:-.03em;line-height:1.1;margin:0 0 32px}
-  .mission{font-size:clamp(21px,2.7vw,27px);line-height:1.42;letter-spacing:-.012em;margin:0 0 24px;max-width:30em}
-  .standfirst{font-size:17px;color:var(--ink-2);max-width:38em;margin:0 0 8px}
-  .standfirst a{color:var(--ink)}
+  h1{
+    font-size:clamp(34px,5vw,52px);line-height:1.14;margin:0 0 20px;text-wrap:balance;
+  }
+  .view:not(#view-home) h1{font-size:clamp(30px,4.2vw,42px)}
+  .mission{font-size:clamp(22px,2.8vw,28px);font-weight:400;font-style:italic;line-height:1.42;margin:0;max-width:28em}
+  .standfirst{font-size:18px;line-height:1.62;color:var(--ink-2);max-width:36em;margin:18px 0 0}
+  .dual{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);margin-top:40px;padding-top:32px;border-top:1px solid var(--rule)}
+  .dual .k{font-size:12.5px;color:var(--accent);margin:0 0 12px}
+  .dual p{font-size:18px;line-height:1.66;margin:0}
+  .dual p b{font-weight:700}
   .prose{max-width:44em}
   .prose p{margin:0 0 20px}
-  .lead-in{font-size:19px;line-height:1.55}
-  ul.hyphen{list-style:none;margin:0;padding:0;font-size:15.5px;line-height:1.55}
+  .lead-in{font-size:20px;line-height:1.6}
+  ul.hyphen{list-style:none;margin:0;padding:0;font-size:16.5px;line-height:1.6}
   ul.hyphen li{position:relative;padding-left:24px;margin-bottom:9px}
   ul.hyphen li::before{
     content:"-";position:absolute;left:2px;color:var(--accent);
-    font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+    font-family:var(--mono);
   }
-  .areas-line{font-size:15.5px;color:var(--ink-2);margin:28px 0 0}
-  .areas-line .k{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;margin-right:10px}
+  .areas-line{font-size:17px;color:var(--ink-2);margin:36px 0 0}
+  .areas-line .k{font-family:var(--mono);font-size:12.5px;margin-right:10px}
   .areas-line .rust{color:var(--accent)}
-  .home-index{border-top:1px solid var(--rule)}
-  .home-index a{
-    display:flex;align-items:baseline;gap:18px;text-decoration:none;
-    padding:20px 4px;border-bottom:1px solid var(--rule);
+  .current{margin-top:48px}
+  .work-rows{border-top:1px solid var(--rule)}
+  .work-row{
+    display:flex;align-items:baseline;gap:16px 28px;text-decoration:none;
+    padding:18px 4px;border-bottom:1px solid var(--rule);
   }
-  .home-index a:hover{background:var(--cell-hover);color:var(--ink)}
-  .home-index .n{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;color:var(--accent)}
-  .home-index .t{font-size:clamp(22px,3vw,28px);letter-spacing:-.015em}
-  .home-index a:hover .t{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--link-rule)}
-  .home-index .d{margin-left:auto;text-align:right;color:var(--ink-2);font-size:15px}
-  .home-note{color:var(--ink-2);font-size:15.5px;margin:26px 0 0;max-width:40em}
-  .home-note + .home-note{margin-top:10px}
-  .contact{font-size:14px;line-height:1.9;margin:36px 0 0;padding-top:20px;border-top:1px solid var(--rule)}
-  .contact .k{color:var(--ink-2)}
-  .block{padding-top:56px;padding-bottom:8px}
-  .block > h2{font-size:clamp(26px,3.4vw,34px);font-weight:500;letter-spacing:-.02em;line-height:1.2;margin:0 0 14px}
+  .work-row:hover{background:var(--cell-hover);color:var(--ink)}
+  .work-row .t{font-size:17.5px;line-height:1.45}
+  .work-row:hover .t{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--link-rule)}
+  .work-row .meta{margin-left:auto;text-align:right;font-size:12.5px;color:var(--ink-2);white-space:nowrap}
+  .work-row .meta .rust{color:var(--accent)}
+  .home-note{color:var(--ink-2);font-size:16px;margin:24px 0 0}
+  .director{font-size:16px;color:var(--ink-2);margin:36px 0 0;padding-top:20px;border-top:1px solid var(--rule)}
+  .block{padding-top:48px;padding-bottom:8px}
+  .block > h2{font-size:clamp(21px,2.6vw,26px);line-height:1.32;margin:0 0 14px}
   .block > .note{color:var(--ink-2);max-width:40em;margin:0 0 36px}
 
   /* ---------- full-bleed ruled index ---------- */
@@ -156,8 +197,8 @@
   a.entry:hover{background:var(--cell-hover);color:var(--ink)}
   a.entry:hover h3{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
   .entry .area{font-size:12.5px;color:var(--accent);margin:0 0 16px}
-  .entry h3{font-size:clamp(22px,2.4vw,27px);font-weight:500;letter-spacing:-.015em;line-height:1.25;margin:0 0 14px;text-wrap:balance}
-  .entry .sf{color:var(--ink-2);font-size:15.5px;line-height:1.6;margin:0 0 28px}
+  .entry h3{font-size:clamp(18px,1.9vw,20.5px);line-height:1.48;margin:0 0 14px;text-wrap:balance}
+  .entry .sf{color:var(--ink-2);font-size:16.5px;line-height:1.66;margin:0 0 28px}
   .entry .foot{margin-top:auto;font-size:12.5px;line-height:1.7;color:var(--ink-2)}
   .entry .foot .status{color:var(--ink)}
   .entry .foot .status::before{content:"- ";color:var(--accent)}
@@ -166,39 +207,29 @@
   .method{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule)}
   .method .step{padding:26px 32px 8px 0}
   .method .step + .step{border-left:1px solid var(--rule);padding-left:32px}
-  .method .when{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:var(--accent)}
-  .method h3{font-size:21px;font-weight:500;letter-spacing:-.01em;margin:12px 0 10px}
-  .method p{color:var(--ink-2);font-size:15.5px;line-height:1.62;margin:0}
+  .method .when{font-family:var(--mono);font-size:12.5px;color:var(--accent)}
+  .method h3{font-size:18px;line-height:1.4;margin:12px 0 10px}
+  .method p{color:var(--ink-2);font-size:16.5px;line-height:1.66;margin:0}
   .ledger{border-top:1px solid var(--rule)}
   .ledger .row{display:grid;grid-template-columns:minmax(150px,3fr) 9fr;gap:clamp(20px,4vw,56px);padding:24px 0;border-bottom:1px solid var(--rule);align-items:baseline}
-  .ledger .k{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+  .ledger .k{font-family:var(--mono);font-size:13px}
   .ledger .k span{display:block;color:var(--ink-2);margin-top:4px}
-  .ledger .v{font-size:18px;line-height:1.5;max-width:36em}
+  .ledger .v{font-size:18.5px;line-height:1.62;max-width:34em}
 
   /* ---------- subscribe, director ---------- */
   .embed-wrap{border:1px solid var(--rule);background:var(--embed-bg);max-width:720px}
   .embed-wrap iframe{display:block;width:100%;height:320px;border:0}
-  .after{font-size:15px;color:var(--ink-2);margin:22px 0 0;max-width:42em}
+  .after{font-size:16px;color:var(--ink-2);margin:22px 0 0;max-width:42em}
   .btn{
     display:inline-block;text-decoration:none;border:1px solid var(--ink-2);
-    font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
-    font-size:14px;padding:13px 24px;min-height:48px;
+    font-family:var(--mono);
+    font-size:13.5px;padding:13px 24px;min-height:48px;
   }
-  .director-name{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;font-size:clamp(30px,4.6vw,44px);font-weight:500;letter-spacing:-.03em;line-height:1.12;margin:0 0 12px}
-  .director-name a{text-decoration:none}
-  .director-name a:hover{background:var(--ink);color:var(--bg)}
-
   /* ---------- colophon ---------- */
   footer.colophon{margin-top:80px;border-top:1px solid var(--rule)}
-  .colophon-in{max-width:920px;margin:0 auto;padding:28px 28px 36px}
-  .colophon-grid{display:grid;grid-template-columns:5fr 3fr 3fr;gap:clamp(28px,5vw,72px)}
-  .colophon h3{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;font-weight:500;margin:0 0 16px}
-  .colophon p{font-size:14.5px;line-height:1.68;color:var(--ink-2);margin:0 0 14px;max-width:36em}
-  .colophon p b{color:var(--ink);font-weight:500}
-  .colophon ul.hyphen{font-size:14.5px}
+  .colophon-in{max-width:920px;margin:0 auto;padding:24px 28px 32px}
   .legal .rust{color:var(--accent)}
   .legal{
-    border-top:1px solid var(--rule);margin-top:48px;padding-top:18px;
     display:flex;justify-content:space-between;gap:10px 32px;flex-wrap:wrap;
     font-size:12px;color:var(--ink-2);
   }
@@ -213,20 +244,18 @@
     .method .step{padding:24px 0 4px}
     .method .step + .step{border-left:0;border-top:1px solid var(--rule);padding-left:0}
     .ledger .row{grid-template-columns:1fr;gap:8px}
-    .colophon-grid{grid-template-columns:1fr}
+    .dual{grid-template-columns:1fr;gap:28px}
   }
   @media (max-width:560px){
-    body{font-size:16.5px}
+    body{font-size:17.5px}
     .wrap{padding-left:20px;padding-right:20px}
     .masthead-in{padding:14px 20px}
     .colophon-in{padding:24px 20px 32px}
-    .head{padding-top:32px}
-    .head hr{margin-bottom:32px}
+    .head{padding-top:36px}
     nav.pages{gap:16px}
-    nav.pages .sep{display:none}
-    .caption .right{display:none}
-    .home-index a{flex-wrap:wrap;gap:6px 14px}
-    .home-index .d{margin-left:31px;text-align:left;width:100%}
+    .work-row{flex-wrap:wrap;gap:4px 16px}
+    .work-row .meta{margin-left:0;text-align:left;width:100%;white-space:normal}
+    .areas-line .k{display:block;margin:0 0 6px}
   }
 
   /* widget and glasses: name and mission only */
@@ -234,18 +263,17 @@
 </head>
 <body>
 
+<div class="veil" aria-hidden="true"></div>
+
 <header class="masthead">
   <div class="masthead-in">
     <a class="brand" href="#/" data-goto="home" aria-label="Hidden Layer, home">
       <span class="wordmark">Hidden <span class="thin">Layer</span></span>
     </a>
     <nav class="pages" aria-label="Site">
-      <button data-view="home" aria-current="page">Home</button>
       <button data-view="research">Research</button>
       <button data-view="writing">Writing</button>
       <button data-view="about">About</button>
-      <span class="sep" aria-hidden="true">/</span>
-      <a href="https://lhm.works" target="_blank" rel="noopener">lhm.works</a>
     </nav>
   </div>
 </header>
@@ -255,80 +283,74 @@
   <!-- ================= HOME ================= -->
   <section class="view on" id="view-home">
     <div class="wrap head">
-      <figure class="strata" data-strata="hero" aria-hidden="true"></figure>
-      <p class="caption"><span><span class="fig">fig. 1</span> strata, contours, and hidden layers, in section</span><span class="right">seven layers, one marked</span></p>
-      <hr />
-      <p class="label">independent AI research lab <span class="rust">/</span> Berkeley, California <span class="rust">/</span> est. 2026</p>
       <h1>Hidden Layer</h1>
       <p class="mission">Studying the hidden topology of intelligence.</p>
-      <p class="standfirst">Hidden Layer is an independent research lab studying AI-human collaboration, alignment, interpretability, and emergent phenomena in agent systems. One human director, a fleet of agents running experiments overnight, and a public record of what they find.</p>
-      <p class="areas-line"><span class="k">research interests</span> <a href="#/research" data-goto="research">AI-human collaboration</a> <span class="rust">/</span> <a href="#/research" data-goto="research">alignment</a> <span class="rust">/</span> <a href="#/research" data-goto="research">interpretability</a> <span class="rust">/</span> <a href="#/research" data-goto="research">emergent phenomena</a></p>
+    </div>
+    <figure class="strata" data-strata="hero" aria-hidden="true"></figure>
+    <div class="wrap">
+      <div class="dual">
+        <div>
+          <p class="k">in the model</p>
+          <p>The <b>hidden layer</b> between input and output: activations, neurons, and internal representations, where the work of meaning happens out of sight.</p>
+        </div>
+        <div>
+          <p class="k">in the system</p>
+          <p>The <b>hidden layer</b> around the model: collaboration, trust, and interaction, the summaries and handoffs between people and agents, and the harness and stack underneath. Scaffolding, tools, memory, interfaces, evaluation.</p>
+        </div>
+      </div>
+      <p class="areas-line"><span class="k">research interests</span> AI-human collaboration <span class="rust">/</span> alignment <span class="rust">/</span> interpretability <span class="rust">/</span> emergent phenomena</p>
     </div>
 
-    <div class="wrap" style="padding-top:36px;padding-bottom:8px">
-      <nav class="home-index" aria-label="Sections">
-        <a href="#/research" data-goto="research"><span class="n">01</span><span class="t">Research</span><span class="d">programs and current work</span></a>
-        <a href="#/writing" data-goto="writing"><span class="n">02</span><span class="t">Writing</span><span class="d">lab notes, as the work holds up</span></a>
-        <a href="#/about" data-goto="about"><span class="n">03</span><span class="t">About</span><span class="d">director and method</span></a>
-      </nav>
-      <p class="home-note">Lab notes publish free on <a href="https://readthehiddenlayer.substack.com/" target="_blank" rel="noopener">Substack</a>. <a href="https://readthehiddenlayer.substack.com/" target="_blank" rel="noopener">Subscribe</a> for experiment write-ups and null results.</p>
-      <p class="home-note">Directed by <a href="https://lhm.works" target="_blank" rel="noopener">Leif Martinson</a>. <a href="https://lhm.works" target="_blank" rel="noopener">lhm.works</a> is the flip side.</p>
+    <div class="wrap current">
+      <p class="label">current work</p>
+      <div class="work-rows">
+        <a class="work-row" href="#/research" data-goto="research"><span class="t">From Knowledge to Agency</span><span class="meta">alignment <span class="rust">/</span> active</span></a>
+        <a class="work-row" href="#/research" data-goto="research"><span class="t">Last Words, Passing On, Soup</span><span class="meta">interpretability <span class="rust">/</span> active</span></a>
+        <a class="work-row" href="#/research" data-goto="research"><span class="t">The Commons</span><span class="meta">emergent phenomena <span class="rust">/</span> active, not yet citable</span></a>
+        <a class="work-row" href="#/research" data-goto="research"><span class="t">Cost-matched multi-agent studies</span><span class="meta">AI-human collaboration <span class="rust">/</span> queued</span></a>
+      </div>
+      <p class="home-note">Lab notes publish on <a href="https://readthehiddenlayer.substack.com/" target="_blank" rel="noopener">Substack</a> as the work holds up.</p>
     </div>
   </section>
 
   <!-- ================= RESEARCH ================= -->
   <section class="view" id="view-research">
     <div class="wrap head">
-      <figure class="strata" data-strata="research" aria-hidden="true"></figure>
-      <hr />
-      <p class="label">Hidden Layer <span class="rust">/</span> research</p>
       <h1>Research</h1>
-      <p class="mission">Research in the spaces between systems.</p>
-      <p class="standfirst">Person to agent, agent to agent, model to self. Everything below is public and in progress, code, data, and dead ends included.</p>
+      <p class="standfirst" style="margin-top:0">Current projects, each mapped to the interest it serves. Everything is public and in progress, code, data, and dead ends included.</p>
     </div>
-
-    <div class="wrap block">
-      <p class="label">current work <span class="rust">/</span> winter 2026-2027</p>
-      <h2>What is running now</h2>
-      <p class="note">Four interests run through the work: AI-human collaboration, alignment, interpretability, and emergent phenomena. Each project below is mapped to the interest it serves.</p>
-    </div>
-    <div class="index-grid">
+    <figure class="strata" data-strata="research" aria-hidden="true"></figure>
+    <div class="index-grid" style="margin-top:40px">
       <a class="entry" href="https://github.com/lfhvn/hidden-layer/pull/53" target="_blank" rel="noopener">
         <p class="area">campaign 01 / alignment</p>
         <h3>From Knowledge to Agency</h3>
         <p class="sf">How cost displays, summaries, and reputation tallies govern agent decisions. So far: the order of a cost list flips optimal choices, explicit expected costs fix them, a wrong analyst table is followed anyway, and the last summary wins. First essay in preparation.</p>
-        <p class="foot"><span class="status">active, Dec 29 to Jan 5</span><br/>Hidden Layer</p>
+        <p class="foot"><span class="status">active, Dec 29 to Jan 5</span></p>
       </a>
       <a class="entry" href="https://github.com/lfhvn/hidden-layer/pull/53" target="_blank" rel="noopener">
         <p class="area">selves pilots / interpretability</p>
         <h3>Last Words, Passing On, Soup</h3>
         <p class="sf">What agent lineages keep, pass on, and lose across generations: future-self effects, community convergence, and preservation as a post-training and reasoning effect. Pre-registered pilots, with results and limits in the open.</p>
-        <p class="foot"><span class="status">active</span><br/>Hidden Layer</p>
+        <p class="foot"><span class="status">active</span></p>
       </a>
       <a class="entry" href="https://github.com/lfhvn/hidden-layer/pull/53" target="_blank" rel="noopener">
         <p class="area">population 13 / emergent phenomena</p>
         <h3>The Commons</h3>
         <p class="sf">How the wording of a shared-resource rule changes survival, births, and concentration in a population of agents. In progress; the raw journals are not committed yet, so the results are not citable until they are.</p>
-        <p class="foot"><span class="status">active, not yet citable</span><br/>Hidden Layer</p>
+        <p class="foot"><span class="status">active, not yet citable</span></p>
       </a>
       <a class="entry" href="https://github.com/lfhvn/hidden-layer" target="_blank" rel="noopener">
         <p class="area">phase 1 / AI-human collaboration</p>
         <h3>Cost-matched multi-agent studies</h3>
         <p class="sf">Do ensembles of agents outperform a single agent given the same budget, or does coordination eat the gains? The orchestration ladder, and the lab&rsquo;s first preprint target, queued behind the current campaigns.</p>
-        <p class="foot"><span class="status">queued</span><br/>Hidden Layer</p>
+        <p class="foot"><span class="status">queued</span></p>
       </a>
     </div>
 
     <div class="wrap block" style="padding-bottom:24px">
       <div class="prose">
         <p class="lead-in">Open by default.</p>
-        <p>The lab&rsquo;s work lives in a <a href="https://github.com/lfhvn/hidden-layer" target="_blank" rel="noopener">public repository</a>: experiment harnesses, pre-registrations, raw journals, and the roadmap itself. A result that can&rsquo;t be traced to a committed file doesn&rsquo;t get cited, by the lab or, it is hoped, by anyone else.</p>
-        <ul class="hyphen" style="margin:28px 0 36px">
-          <li>Repository: <a href="https://github.com/lfhvn/hidden-layer" target="_blank" rel="noopener">github.com/lfhvn/hidden-layer</a></li>
-          <li>Contents: experiment harnesses, pre-registrations, raw journals, roadmap</li>
-          <li>Overnight fleet: local models, including Inkling 2 Mini, Gemma 4, and OLMo</li>
-          <li>Standard: no claim without a committed results file</li>
-        </ul>
+        <p>Experiments run overnight on local models, including Inkling 2 Mini, Gemma 4, and OLMo. Harnesses, pre-registrations, raw journals, and the roadmap live in the <a href="https://github.com/lfhvn/hidden-layer" target="_blank" rel="noopener">public repository</a>. No claim without a committed results file.</p>
         <p><a class="btn" href="https://github.com/lfhvn/hidden-layer" target="_blank" rel="noopener">browse the repository</a></p>
       </div>
     </div>
@@ -337,96 +359,69 @@
   <!-- ================= WRITING ================= -->
   <section class="view" id="view-writing">
     <div class="wrap head">
-      <figure class="strata" data-strata="writing" aria-hidden="true"></figure>
-      <hr />
-      <p class="label">Hidden Layer <span class="rust">/</span> writing</p>
       <h1>Writing</h1>
-      <p class="mission">Lab notes, published as the work holds up.</p>
-      <p class="standfirst">Experiment write-ups, null results, and essays from the current campaigns. Free, on Substack, roughly weekly once the first series lands.</p>
+      <p class="standfirst" style="margin-top:0">Lab notes, published as the work holds up. Experiment write-ups, null results, and essays, free on Substack.</p>
     </div>
+    <figure class="strata" data-strata="writing" aria-hidden="true"></figure>
 
-    <div class="wrap block">
-      <p class="label">index <span class="rust">/</span> in preparation</p>
-      <h2>Notes in preparation</h2>
-      <p class="note">The index below is the order of publication. Until the first notes land, the repository is the most current draft of everything.</p>
+    <div class="wrap" style="padding-top:36px;padding-bottom:4px">
+      <p class="label">in preparation</p>
     </div>
     <div class="index-grid">
       <a class="entry" href="https://github.com/lfhvn/hidden-layer" target="_blank" rel="noopener">
         <p class="area">campaign 01 / alignment</p>
         <h3>From Knowledge to Agency</h3>
         <p class="sf">Give an agent the true costs and it should choose well. Reorder the list, change who vouches for the numbers, and the choice moves. The last summary wins. Knowing is not the same as acting, for agents either.</p>
-        <p class="foot"><span class="status">first essay in preparation</span><br/>Hidden Layer</p>
+        <p class="foot"><span class="status">first essay in preparation</span></p>
       </a>
       <a class="entry" href="https://github.com/lfhvn/hidden-layer" target="_blank" rel="noopener">
         <p class="area">selves pilots / interpretability</p>
         <h3>What an agent says about itself</h3>
         <p class="sf">Last Words, Passing On, and Soup: what agent lineages keep, pass on, and lose across generations, and whether agent self-description survives contact with behaviour.</p>
-        <p class="foot"><span class="status">in preparation</span><br/>Hidden Layer</p>
+        <p class="foot"><span class="status">in preparation</span></p>
       </a>
     </div>
 
     <div class="wrap block" style="padding-bottom:24px">
-      <p class="label">subscribe <span class="rust">/</span> substack</p>
-      <h2>Sign up for updates</h2>
-      <p class="note">Lab notes by email when they publish, including experiment write-ups and null results. No other mail.</p>
+      <h2>Subscribe</h2>
+      <p class="note">Lab notes by email when they publish. No other mail.</p>
       <div class="embed-wrap">
         <iframe src="https://readthehiddenlayer.substack.com/embed" title="Subscribe to Hidden Layer lab notes on Substack" loading="lazy"></iframe>
       </div>
-      <p class="after">Prefer the archive view? <a href="https://readthehiddenlayer.substack.com/" target="_blank" rel="noopener">Open the Substack</a>. The underlying work is in the <a href="https://github.com/lfhvn/hidden-layer" target="_blank" rel="noopener">public repository</a>.</p>
+      <p class="after"><a href="https://readthehiddenlayer.substack.com/" target="_blank" rel="noopener">Open the Substack</a> for the archive view.</p>
     </div>
   </section>
 
   <!-- ================= ABOUT ================= -->
   <section class="view" id="view-about">
     <div class="wrap head">
-      <figure class="strata" data-strata="about" aria-hidden="true"></figure>
-      <hr />
-      <p class="label">Hidden Layer <span class="rust">/</span> about</p>
       <h1>About</h1>
-      <p class="mission">An independent lab, deliberately small and deliberately strange.</p>
-      <p class="standfirst">One human director, a fleet of agents running experiments overnight, and a public record of what they find.</p>
     </div>
+    <figure class="strata" data-strata="about" aria-hidden="true"></figure>
 
-    <div class="wrap block" style="padding-top:44px">
+    <div class="wrap block" style="padding-top:36px">
       <div class="prose">
-        <p><a href="#/" data-goto="home">Hidden Layer</a> is an independent AI research lab. It takes its name from the part of a neural network you can&rsquo;t see from the input or the output, the intermediate representation where the actual work of meaning happens. Read geologically, it is also a stratum: a layer laid down over time, legible only in section. The lab studies the equivalent layer in human-agent systems: <a href="#/research" data-goto="research">collaboration</a>, alignment, interpretability, and emergent phenomena.</p>
-        <p>It is directed by <a href="https://lhm.works" target="_blank" rel="noopener">Leif Martinson</a>, a human-agent interaction researcher and designer. At Meta he is a Principal Product Designer with the Agent Transformation Accelerator, working on agent-human and agent-agent collaboration, multiplayer and multimodal; previously he worked on model design for Muse on wearables. He has published as Leif Haven. At Hidden Layer he sets the research questions, reviews the fleet&rsquo;s overnight work each morning, and decides what is solid enough to publish.</p>
-        <p>The arrangement is not a gimmick. If the subject is how humans and agents work together, the lab should be an instance of it, with the receipts to show where it works and where it doesn&rsquo;t. Current campaigns are listed under <a href="#/research" data-goto="research">Research</a>; write-ups publish as <a href="#/writing" data-goto="writing">lab notes</a>.</p>
+        <p>Hidden Layer takes its name twice. In a neural network, the hidden layer is what you can&rsquo;t see from the input or the output: activations, neurons, and internal representations. Around the model sits another hidden layer, just as consequential: collaboration, trust, and interaction, the summaries and handoffs between people and agents, and the harness and stack underneath. The lab studies both, and where they meet.</p>
+        <p>Experiments run overnight; results, code, and dead ends go in a <a href="https://github.com/lfhvn/hidden-layer" target="_blank" rel="noopener">public repository</a>. Current work is under <a href="#/research" data-goto="research">Research</a>; write-ups publish as <a href="#/writing" data-goto="writing">lab notes</a>.</p>
       </div>
-      <ul class="hyphen" style="margin-top:36px">
-        <li>Director: <a href="https://lhm.works" target="_blank" rel="noopener">Leif Martinson</a></li>
-        <li>Established: 2026, Berkeley, California</li>
-        <li>Interests: AI-human collaboration; alignment; interpretability; emergent phenomena</li>
-      </ul>
-      <p class="contact">
-        <span class="k">notes</span> <a href="https://readthehiddenlayer.substack.com/" target="_blank" rel="noopener">Substack</a><br/>
-        <span class="k">work</span> <a href="https://github.com/lfhvn/hidden-layer" target="_blank" rel="noopener">GitHub</a><br/>
-        <span class="k">personal</span> <a href="https://lhm.works" target="_blank" rel="noopener">lhm.works</a>
-      </p>
-    </div>
-
-    <div class="wrap block">
-      <p class="label">director</p>
-      <p class="director-name"><a href="https://lhm.works" target="_blank" rel="noopener">Leif Martinson</a></p>
-      <p class="standfirst">Director, Hidden Layer <span class="mono">/</span> <a href="https://lhm.works" target="_blank" rel="noopener">lhm.works</a></p>
+      <p class="director">Director: <a href="https://lhm.works" target="_blank" rel="noopener">Leif Martinson</a></p>
     </div>
 
     <div class="wrap block" style="padding-bottom:24px">
-      <p class="label">disclosure <span class="rust">/</span> method</p>
       <h2>Who does what</h2>
-      <p class="note">Stated plainly: what is human, what is agent, and what is checked by both.</p>
+      <p class="note">What is human, what is agent, what is checked by both.</p>
       <div class="ledger">
         <div class="row">
           <div class="k">human<span>direction and judgment</span></div>
-          <div class="v">Research questions, experimental design calls, what counts as a result, and final say on everything published under the lab&rsquo;s name.</div>
+          <div class="v">Questions, design calls, what counts as a result, final say on publication.</div>
         </div>
         <div class="row">
           <div class="k">agents<span>overnight execution</span></div>
-          <div class="v">Running trials on local models, writing harness code, drafting analyses, and committing raw results, on branches, in the open, for morning review.</div>
+          <div class="v">Trials, harness code, draft analyses, raw results committed on branches for review.</div>
         </div>
         <div class="row">
           <div class="k">both<span>verification</span></div>
-          <div class="v">Citations checked against real sources, numbers traced to committed files, fabricated or unsupported work deleted rather than defended.</div>
+          <div class="v">Citations checked, numbers traced to committed files, unsupported work deleted.</div>
         </div>
       </div>
     </div>
@@ -436,9 +431,9 @@
 <!-- ================= COLOPHON ================= -->
 <footer class="colophon">
   <div class="colophon-in">
-    <div class="legal" style="border-top:0;margin-top:0;padding-top:0">
-      <span>Hidden Layer <span class="rust">/</span> Berkeley, California</span>
-      <span><a href="https://readthehiddenlayer.substack.com/" target="_blank" rel="noopener">Substack</a> <span class="rust">/</span> <a href="https://github.com/lfhvn/hidden-layer" target="_blank" rel="noopener">GitHub</a> <span class="rust">/</span> <a href="https://lhm.works" target="_blank" rel="noopener">lhm.works</a></span>
+    <div class="legal">
+      <span>Hidden Layer</span>
+      <span><a href="https://readthehiddenlayer.substack.com/" target="_blank" rel="noopener">Substack</a> <span class="rust">/</span> <a href="https://github.com/lfhvn/hidden-layer" target="_blank" rel="noopener">GitHub</a></span>
     </div>
   </div>
 </footer>
@@ -446,9 +441,12 @@
 <script>
 (function(){
   /* ---- view routing ---- */
+  var activeName = 'home';
   var buttons = Array.prototype.slice.call(document.querySelectorAll('nav.pages button'));
   var views = {};
-  buttons.forEach(function(b){ views[b.dataset.view] = document.getElementById('view-' + b.dataset.view); });
+  ['home','research','writing','about'].forEach(function(name){
+    views[name] = document.getElementById('view-' + name);
+  });
   function show(name, push){
     if(!views[name]) name = 'home';
     buttons.forEach(function(b){
@@ -456,8 +454,17 @@
       else b.removeAttribute('aria-current');
     });
     Object.keys(views).forEach(function(k){ views[k].classList.toggle('on', k === name); });
+    activeName = name;
     if(push) history.pushState(null,'','#/' + (name === 'home' ? '' : name));
     window.scrollTo(0,0);
+    /* the preview panel scrolls an inner container, so reset
+       every scrollable ancestor as well as the window */
+    var node = document.querySelector('main');
+    while(node){
+      if(node.scrollHeight > node.clientHeight + 4) node.scrollTop = 0;
+      node = node.parentElement;
+    }
+    document.dispatchEvent(new Event('strata:show'));
   }
   buttons.forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.view, true); }); });
   Array.prototype.forEach.call(document.querySelectorAll('[data-goto]'), function(a){
@@ -467,39 +474,80 @@
   if(location.hash.indexOf('#/') === 0) show(location.hash.replace('#/','') || 'home', false);
 
   /* ============================================================
-     Strata motif. One full figure per view, at the top, and
-     nowhere else: no masthead mark, no dividers, no colophon
-     repeat. Each view's figure is its own crop and density,
-     so the motif is never cloned from page to page. The
-     stack reads three ways at once: sedimentary layers in
-     section, topographic contours around survey peaks, and
-     neural network planes with nodes and connections between
-     them. Layer boundaries undulate on a shared terrain
-     function, echoing from layer to layer the way strata and
-     contours do, and the whole stack morphs on geologic
-     periods: slow drift, thickening and thinning, contours
-     breathing around their peaks, while a faint activation
-     percolates down through the layers. Continuous lines
-     only, always subtle, never under text. Reduced motion
-     gets the static state.
+     Strata flight, ported exactly from lhm.works and adapted
+     only for lab identity: the marked layer is rust instead of
+     slate teal, and each of the four pages carries the flight.
+     The stack is a fixed full-viewport background layer behind
+     the text, and scrolling flies the camera forward and
+     slightly down through the layers. Each of the seven planes
+     sits at a fixed depth (z = its index; the marked rust
+     layer is z = 5, second deepest). Scroll progress moves the
+     camera from z = -1.35 to z = 4.45, so planes 0 to 4 pass
+     the camera one by one across the page and the flight ends
+     just short of the marked layer, which fills the frame,
+     with one faint layer still beyond it. Scrolling back up
+     flies backward; everything is a pure function of camera
+     depth, frame-smoothed.
+
+     Depth cueing is continuous perspective. For a plane at
+     relative depth d = z - camera: width is proportional to
+     1 / (d + 0.72), so distant planes are small and pulled
+     toward the vanishing point (vertical stack offsets
+     attenuate with d and converge further as the flight
+     proceeds), while a plane approaching the camera grows past
+     the viewport edges, its trapezoid opens up (top edge
+     shorter than bottom, sides angling toward the horizon),
+     and it sweeps downward as the camera descends through it.
+     Alpha fades in from the distance, peaks just before the
+     pass, then dissolves as the plane expands past the edges;
+     a size-based cap keeps huge near planes from overpowering
+     the copy, on top of the paper veil behind the text column.
+     Terrain undulation and the peak bump on each plane grow
+     with nearness and with overall descent, so boundaries wave
+     more and peaks rise toward the camera the deeper the
+     flight goes; contour rings on every plane expand outward
+     past the edges as their plane passes. Nodes, connections
+     between peaks, and pulses travelling into the depth all
+     ride their planes, so parallax rates differ by depth. Idle
+     motion is a barely-there camera breath and drift. Lines
+     stay clean: precise thin strokes, continuous smooth
+     boundaries, no ghost traces. One rust marked layer is the
+     only accent.
+
+     The layout adaptations are confined to the resting state.
+     On lhm.works the stack rests at the top of the page above
+     the title, while here each page head sits above its figure
+     band, so the resting vanishing point is anchored to the
+     band centre. At rest the stack also runs larger, filling
+     the text measure, spread a little taller, and centred on
+     the page by extent rather than by vanishing point (the
+     trapezoid skew otherwise throws the bounding box right
+     and the stack top-heavy). Those rest adjustments blend
+     out over the first part of the flight; from there on,
+     including the marked layer looming at the end, every
+     constant and formula is the lhm one.
+
+     Progress comes from the main element's bounding rect
+     against total page scroll, which works whether the window
+     or an inner container scrolls (the preview panel scrolls
+     an inner container, so window.scrollY never moves there).
+     Reduced motion gets the static contained figure in its
+     band, scrolling away with the page.
      ============================================================ */
   var SVGNS = 'http://www.w3.org/2000/svg';
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mainEl = document.querySelector('main');
+  var PLANES = 7, MARKED = 5, phase = 0.9;
+  var CAM0 = -1.35, CAM1 = 4.45;
+  var OFFSETS = [0, 14, -8, 18, -2, -14, 10];
+  var OPACITY = [0.62, 0.5, 0.55, 0.5, 0.55, 0.88, 0.5];
+  var NODE_U = [0.3, 0.62, 0.45, 0.7, 0.35, 0.58, 0.42];
+  var PEAK_U = [0.62, 0.3, 0.55, 0.38, 0.68, 0.58, 0.42];
 
-  /* hero: the full seven-layer plate. The other views get
-     genuinely different figures, not clones: research is a
-     tighter five-layer stack set right, writing a sparse
-     four-layer crop set left with no datum lines, about a
-     wider, flatter six-layer section. */
-  var CONFIGS = {
-    hero:     {w:920, h:252, planes:7, planeH:46, step:30, width:540, skew:118, x:96,  y:14, rust:3, amp:11, inner:true,  datum:true,  drops:true,  nodes:true,  pulses:3},
-    research: {w:920, h:168, planes:5, planeH:40, step:26, width:500, skew:104, x:230, y:12, rust:2, amp:9,  inner:true,  datum:true,  drops:true,  nodes:true,  pulses:2},
-    writing:  {w:920, h:132, planes:4, planeH:34, step:27, width:420, skew:72,  x:36,  y:10, rust:1, amp:7,  inner:false, datum:false, drops:true,  nodes:false, pulses:1},
-    about:    {w:920, h:156, planes:6, planeH:30, step:21, width:640, skew:88,  x:64,  y:12, rust:4, amp:8,  inner:true,  datum:false, drops:false, nodes:true,  pulses:1}
-  };
-  var OFFSETS = [0, 20, -12, 28, -4, -22, 14];
-  var OPACITY = [0.74, 0.44, 0.62, 0.8, 0.4, 0.56, 0.7];
-
+  function clamp(x, a, b){ return Math.max(a, Math.min(b, x)); }
+  function clamp01(x){ return clamp(x, 0, 1); }
+  function mix(a, b, f){ return a + (b - a) * f; }
+  function smooth(x){ x = clamp01(x); return x * x * (3 - 2 * x); }
   function el(name, attrs){
     var n = document.createElementNS(SVGNS, name);
     for(var k in attrs) n.setAttribute(k, attrs[k]);
@@ -507,275 +555,388 @@
   }
 
   var instances = [];
-
-  Array.prototype.forEach.call(document.querySelectorAll('[data-strata]'), function(fig, idx){
-    var cfg = CONFIGS[fig.dataset.strata] || CONFIGS.hero;
-    var svg = el('svg', {viewBox:'0 0 ' + cfg.w + ' ' + cfg.h, role:'presentation', focusable:'false'});
-    var inst = {cfg:cfg, phase:idx * 1.7, planes:[], drops:[], pulses:[], peaks:[], gridNodes:[], visible:true};
-
-    if(cfg.datum){
-      [-26, cfg.width + cfg.skew + 26].forEach(function(dx){
-        svg.appendChild(el('line', {'class':'datum', x1:cfg.x + dx, y1:4, x2:cfg.x + dx, y2:cfg.h - 4}));
-      });
+  var byName = {};
+  Array.prototype.forEach.call(document.querySelectorAll('[data-strata]'), function(fig){
+    var svg = el('svg', {role:'presentation', focusable:'false', preserveAspectRatio:'none'});
+    var inst = {name:fig.dataset.strata, fig:fig, svg:svg,
+                planes:[], drops:[], pulses:[], scrollP:0, orderKey:''};
+    for(var d = 0; d < PLANES - 1; d++){
+      var drop = el('path', {'class':'drop', d:'', 'stroke-width':0.7});
+      svg.appendChild(drop);
+      inst.drops.push({path:drop, from:d});
     }
-    if(cfg.drops){
-      for(var d = 0; d < cfg.planes - 1; d++){
-        [0.18, 0.52, 0.86].forEach(function(f){
-          var path = el('path', {'class':'drop', d:''});
-          svg.appendChild(path);
-          inst.drops.push({path:path, from:d, frac:f, seed:d * 1.31 + f * 7.7 + idx});
-        });
-      }
-    }
-    for(var i = 0; i < cfg.planes; i++){
-      var baseOpacity = i === cfg.rust ? 0.92 : OPACITY[i % OPACITY.length];
-      var g = el('g', {opacity:baseOpacity});
-      if(i === cfg.rust) g.setAttribute('class','accent');
+    for(var i = 0; i < PLANES; i++){
+      var g = el('g', {opacity:0});
+      if(i === MARKED) g.setAttribute('class','accent');
       var poly = el('polygon', {'class':'plane', points:''});
       g.appendChild(poly);
-      var ghost = el('path', {'class':'sketch-ghost', d:''});
-      g.appendChild(ghost);
-      var sketch = el('path', {'class':'sketch', d:''});
+      var laminae = [];
+      for(var l = 0; l < 2; l++){
+        var lam = el('polyline', {'class':'inner', points:'', 'stroke-width':0.6});
+        g.appendChild(lam);
+        laminae.push(lam);
+      }
+      var rings = [];
+      var ringCount = i === MARKED ? 3 : 2;
+      for(var r = 0; r < ringCount; r++){
+        var ring = el('path', {
+          'class': i === MARKED ? 'ring-accent' : 'ring', d:'', 'stroke-width':0.65
+        });
+        g.appendChild(ring);
+        rings.push(ring);
+      }
+      var sketch = el('path', {'class':'sketch', d:'', 'stroke-width':0.8});
       g.appendChild(sketch);
-      var inners = [];
-      if(cfg.inner){
-        [0.34, 0.68].forEach(function(){
-          var pl = el('polyline', {'class':'inner', points:''});
-          g.appendChild(pl);
-          inners.push(pl);
-        });
-      }
+      var edgeNode = el('rect', {'class':'node', width:3, height:3, x:0, y:0});
+      g.appendChild(edgeNode);
+      var peakNode = el('rect', {
+        'class': i === MARKED ? 'node-accent' : 'node', width:4, height:4, x:0, y:0
+      });
+      g.appendChild(peakNode);
       svg.appendChild(g);
-      inst.planes.push({g:g, baseOpacity:baseOpacity, poly:poly, sketch:sketch, ghost:ghost, inners:inners, i:i, corners:null});
-    }
-    if(cfg.nodes){
-      /* survey points along the layer boundaries: neurons, or peaks
-         waiting for their contours */
-      for(var n = 0; n < cfg.planes; n++){
-        (n % 2 ? [0.18, 0.52] : [0.52, 0.86]).forEach(function(u){
-          var sq = el('rect', {'class':'node', width:3, height:3, x:0, y:0});
-          svg.appendChild(sq);
-          inst.gridNodes.push({sq:sq, plane:n, u:u});
-        });
-      }
-      /* two peaks with closed contour rings, one on the rust layer */
-      [
-        {plane:cfg.rust, u:0.62, v:0.5, accent:true},
-        {plane:Math.max(0, cfg.rust - 2), u:0.3, v:0.45, accent:false}
-      ].forEach(function(pk){
-        pk.rings = [];
-        for(var r = 0; r < 3; r++){
-          var ring = el('path', {'class':pk.accent ? 'ring-accent' : 'ring', d:''});
-          svg.appendChild(ring);
-          pk.rings.push(ring);
-        }
-        pk.tickH = el('line', {'class':'tick', x1:0, y1:0, x2:0, y2:0});
-        pk.tickV = el('line', {'class':'tick', x1:0, y1:0, x2:0, y2:0});
-        pk.node = el('rect', {'class':pk.accent ? 'node-accent' : 'node', width:4, height:4, x:0, y:0});
-        svg.appendChild(pk.tickH); svg.appendChild(pk.tickV); svg.appendChild(pk.node);
-        inst.peaks.push(pk);
+      inst.planes.push({
+        g:g, poly:poly, laminae:laminae, rings:rings, sketch:sketch,
+        edgeNode:edgeNode, peakNode:peakNode, i:i,
+        corners:null, peakPoint:null, alpha:0, near:0, d:99, planeH:0, width:0
       });
     }
-    for(var p = 0; p < cfg.pulses; p++){
-      var sq = el('rect', {'class':'pulse', width:3.5, height:3.5, x:0, y:0});
-      svg.appendChild(sq);
-      inst.pulses.push({sq:sq, base:p / Math.max(1, cfg.pulses)});
+    for(var p = 0; p < 2; p++){
+      var psq = el('rect', {'class':'pulse', width:3, height:3, x:0, y:0});
+      svg.appendChild(psq);
+      inst.pulses.push({sq:psq, base:p / 2});
     }
     fig.appendChild(svg);
     instances.push(inst);
-    if('IntersectionObserver' in window){
-      new IntersectionObserver(function(entries){ inst.visible = entries[0].isIntersecting; }).observe(fig);
+    byName[inst.name] = inst;
+  });
+
+  var mainHomeTop = mainEl.getBoundingClientRect().top;
+  function travelled(){
+    var top = mainEl.getBoundingClientRect().top;
+    if(top > mainHomeTop) mainHomeTop = top;
+    return mainHomeTop - top;
+  }
+  window.addEventListener('resize', function(){
+    var top = mainEl.getBoundingClientRect().top;
+    if(top > mainHomeTop - 4) mainHomeTop = top;
+    if(reduced){
+      var inst = activeInst();
+      if(inst) drawInstance(inst, 0);
     }
   });
 
-  function corners(cfg, i, t, phase){
-    var drift = Math.sin(t * 0.06 + i * 0.85 + phase) * cfg.amp;
-    var drift2 = Math.sin(t * 0.038 + i * 1.3 + phase * 2) * cfg.amp * 0.45;
-    var x = cfg.x + OFFSETS[i % OFFSETS.length] * (cfg.w / 920) + drift + drift2;
-    var y = cfg.y + i * cfg.step + Math.sin(t * 0.05 + i * 0.7 + phase) * Math.min(3, cfg.step * 0.12);
-    var skew = cfg.skew + Math.sin(t * 0.045 + i * 0.6 + phase) * cfg.skew * 0.09;
-    /* deposition and erosion: each layer slowly thickens and thins */
-    var planeH = cfg.planeH * (1 + 0.07 * Math.sin(t * 0.04 + i * 1.15 + phase));
-    return [
-      {x:x, y:y},
-      {x:x + cfg.width, y:y},
-      {x:x + cfg.width + skew, y:y + planeH},
-      {x:x + skew, y:y + planeH}
+  /* The flight spans about 97 percent of the page scroll. Easing
+     blends linear with smoothstep: a gentle departure, steady
+     passes through the middle, and a slow settle as the marked
+     layer looms at the end. Page height here is masthead plus
+     main plus colophon, where lhm.works is one main element. */
+  function scrollTarget(){
+    var header = document.querySelector('header.masthead');
+    var footer = document.querySelector('footer.colophon');
+    var pageH = (header ? header.offsetHeight : 0) + mainEl.offsetHeight
+              + (footer ? footer.offsetHeight : 0);
+    var total = pageH - window.innerHeight;
+    if(total <= 0) return 0;
+    var p = clamp01(travelled() / (total * 0.97));
+    return 0.3 * p + 0.7 * smooth(p);
+  }
+
+  /* Per-plane flight state from relative depth d. Width follows
+     1.155 / (d + 0.722) of a reference unit (viewport width
+     capped at 980px): 0.91 units for the marked layer at the
+     end of the flight, and past 1.55 units (beyond the
+     viewport edges) as a plane passes. Nearness
+     near = 1 - d / 2.2 drives the trapezoid opening,
+     undulation growth, ring expansion, and stroke weight.
+     anchorOffset shifts only the resting vanishing point down
+     to this page's figure band; it fades out with the same
+     smoothstep that carries the vanishing point to its flight
+     position.
+
+     restW weights the resting-state iteration, 1 at the top
+     of the page and 0 from p = 0.45 on, so the transition
+     into flight is continuous and the back half of the
+     flight, end state included, is the exact lhm port. At
+     rest it scales widths by 1.42 (the nearest plane's extent
+     then fills the text measure instead of sitting small
+     inside it), spreads the stack 1.35x taller, drops the
+     vanishing point by 0.04 units so the stack's bounding
+     box, not its vanishing point, centres in the band, and
+     pulls each plane left by 0.425 * conv * width, the exact
+     amount the wider bottom edge throws its bounding box
+     right of its centre. The resting vanishing point itself
+     sits on the page centre; the flight's slight rightward
+     drift fades in with p. Reduced motion holds p at 0, so
+     the static figure gets the same centred, full-measure
+     rest state. */
+  function layerState(pl, t, p, cam, anchorOffset){
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var padX = vw <= 560 ? 20 : 28;
+    var colW = Math.min(764, vw);
+    var s = (colW - 2 * padX) / 764;
+    var unit = Math.min(vw, 980);
+    var i = pl.i;
+    var d = i - cam;
+    var near = clamp01(1 - d / 2.2);
+    var restW = 1 - smooth(p / 0.45);
+    var width = unit * 1.155 / Math.max(d + 0.722, 0.34)
+              * (1 + 0.42 * restW);
+    var planeH = width * (0.09 + 0.14 * near)
+               * (1 + 0.02 * Math.sin(t * 0.04 + i * 1.15 + phase));
+    var vpX = vw / 2 + mix(0, vw * 0.015, p);
+    var vpY = mix(168 * s, vh * 0.46, smooth(p))
+            + anchorOffset * (1 - smooth(p))
+            + 0.04 * unit * restW;
+    var atten = clamp(1.6 / Math.max(d + 0.6, 0.35), 0.5, 1.15);
+    var stackOff = (i - 2.4) * 34 * s * atten * (1 - 0.55 * p)
+                 * (1 + 0.35 * restW);
+    var passDrop = vh * 0.30 * smooth((0.85 - d) / 1.3);
+    var passShift = (i % 2 ? 1 : -1) * vw * 0.03 * smooth((0.6 - d) / 1.05);
+    var conv = 0.05 + 0.20 * near;
+    var cx = vpX + OFFSETS[i] * mix(s, 1.4, near) + passShift
+           - 0.425 * conv * width * restW
+           + Math.sin(t * 0.05 + i * 0.85 + phase) * (2 + 5 * near);
+    var cy = vpY + stackOff + passDrop
+           + Math.sin(t * 0.045 + i * 0.7 + phase) * (1.5 + 2.5 * near);
+    var topW = width * (1 - conv);
+    var botW = width * (1 + conv * 0.7);
+    var skewX = width * 0.14 * (1 - 0.4 * near);
+    var ccx = cx - skewX / 2;
+    pl.corners = [
+      {x:ccx - topW / 2, y:cy - planeH / 2},
+      {x:ccx + topW / 2, y:cy - planeH / 2},
+      {x:ccx + botW / 2 + skewX, y:cy + planeH / 2},
+      {x:ccx - botW / 2 + skewX, y:cy + planeH / 2}
     ];
+    pl.d = d;
+    pl.near = near;
+    pl.width = width;
+    pl.planeH = planeH;
+    var farFade = clamp(1.12 - d * 0.11, 0.28, 1);
+    var passFade = smooth((d + 0.45) / 0.8);
+    var sizeFade = clamp(1.18 - 0.38 * (width / unit), 0.5, 1);
+    pl.alpha = Math.min(OPACITY[i] * farFade * passFade * sizeFade, 0.78);
+    pl.fillOpacity = 0.32 * (1 - near) + 0.05 + (i === MARKED ? 0.03 : 0);
   }
   function pt(p){ return p.x.toFixed(1) + ',' + p.y.toFixed(1); }
   function lerp(a, b, f){ return {x:a.x + (b.x - a.x) * f, y:a.y + (b.y - a.y) * f}; }
 
-  /* The shared terrain: one undulation function for every layer
-     boundary, lamina, and contour, phase-shifted slightly per
-     layer so the lines echo down the stack like conformable
-     strata. Amplitude breathes and phase creeps on long periods,
-     erosion and deposition rather than weather. Tapered at the
-     ends so plane corners stay roughly where they were drawn. */
-  function terrain(u, layer, t, phase, cfg){
-    var uu = Math.max(0, Math.min(1, u));
-    var taper = Math.pow(Math.sin(Math.PI * uu), 0.65);
-    var amp = cfg.planeH * 0.16 * (0.82 + 0.18 * Math.sin(t * 0.017 + layer * 0.9 + phase));
-    return amp * taper * (
-      0.62 * Math.sin(6.283 * 1.25 * uu + phase + layer * 0.55 + t * 0.021) +
-      0.38 * Math.sin(6.283 * 2.6 * uu + phase * 1.7 - layer * 0.35 - t * 0.013)
+  /* Terrain point on a plane. One shared undulation,
+     phase-shifted per layer so boundaries echo through the
+     depth; amplitude and a third harmonic grow with nearness
+     and overall descent, and a gaussian peak at the plane's
+     peak position rises toward the camera as the plane
+     approaches. */
+  function pointOnPlane(pl, u, v, t, p){
+    var c = pl.corners;
+    var pos = lerp(lerp(c[0], c[1], u), lerp(c[3], c[2], u), v);
+    var taper = Math.pow(Math.sin(Math.PI * clamp01(u)), 0.7);
+    var amp = pl.planeH * (0.06 + 0.20 * pl.near + 0.06 * p);
+    pos.y += amp * taper * (
+      0.7 * Math.sin(6.283 * 1.15 * u + phase + pl.i * 0.45 + t * 0.018) +
+      0.3 * Math.sin(6.283 * 2.3 * u + phase * 1.7 - pl.i * 0.3 - t * 0.011) +
+      0.18 * pl.near * Math.sin(6.283 * 3.7 * u + phase * 0.6 + pl.i * 0.8 + t * 0.014)
     );
-  }
-  /* A point in plane coordinates, u across, v down the slab,
-     lifted by the terrain so everything drawn on a layer
-     follows its undulation. */
-  function pointOnPlane(c, u, v, layer, t, phase, cfg){
-    var p = lerp(lerp(c[0], c[1], u), lerp(c[3], c[2], u), v);
-    p.y += terrain(u, layer, t, phase, cfg);
-    return p;
+    var du = u - PEAK_U[pl.i];
+    pos.y -= pl.planeH * (0.03 + 0.42 * pl.near * pl.near)
+           * Math.exp(-(du * du) / 0.0128)
+           * (1 - 0.45 * clamp01(v));
+    return pos;
   }
 
-  /* A plane outline drawn the way a pencil would: each edge one
-     continuous stroke, corners never quite closing. The long
-     edges are layer boundaries, so they follow the shared
-     terrain; the short edges keep a small seeded wander. The
-     ghost trace is the same boundary at a slightly earlier
-     phase, the layer as it was. */
-  function sketchPath(c, seed, t, ox, oy, cfg, layer, phase){
-    var d = '';
-    for(var e = 0; e < 4; e++){
-      var a = c[e], b = c[(e + 1) % 4];
-      var dx = b.x - a.x, dy = b.y - a.y;
-      var len = Math.sqrt(dx * dx + dy * dy) || 1;
-      var nx = -dy / len, ny = dx / len;
-      var segs = e % 2 === 0 ? 9 : 3;
-      var inset = Math.min(0.02, 4 / len);
-      var cuts = [inset];
-      for(var ci = 1; ci < segs; ci++){
-        cuts.push(ci / segs + Math.sin(seed * 23.71 + e * 8.43 + ci * 5.29) * 0.032);
-      }
-      cuts.push(1 - inset);
-      /* offset at fraction f along this edge: terrain lift on the
-         long edges, pencil wander on the short ones */
-      function off(f, s){
-        if(e === 0) return {x:0, y:terrain(f, layer, t, phase, cfg)};
-        if(e === 2) return {x:0, y:terrain(1 - f, layer, t, phase, cfg)};
-        var j = Math.sin(seed * 39.42 + e * 5.97 + s * 6.53) * 0.7;
-        return {x:nx * j, y:ny * j};
-      }
-      for(var s = 0; s < segs; s++){
-        var f0 = cuts[s], f1 = cuts[s + 1], fm = (f0 + f1) / 2;
-        var p0 = lerp(a, b, f0), p1 = lerp(a, b, f1), m = lerp(a, b, fm);
-        var o0 = off(f0, s), o1 = off(f1, s + 1), om = off(fm, s + 0.5);
-        if(e % 2 === 1){
-          om.x += nx * Math.sin(seed * 78.23 + e * 4.13 + s * 9.71) * 1.1;
-          om.y += ny * Math.sin(seed * 78.23 + e * 4.13 + s * 9.71) * 1.1;
-        }
-        if(s === 0){
-          d += 'M' + (p0.x + o0.x + ox).toFixed(1) + ',' + (p0.y + o0.y + oy).toFixed(1);
-        }
-        d += 'Q' + (m.x + om.x + ox).toFixed(1) + ',' + (m.y + om.y + oy).toFixed(1)
-           + ' ' + (p1.x + o1.x + ox).toFixed(1) + ',' + (p1.y + o1.y + oy).toFixed(1);
-      }
+  /* A plane outline as one continuous precise stroke: long
+     edges follow the terrain, short edges bow very slightly,
+     corners close. No gaps, no jitter, no ghost trace. */
+  function outlinePath(pl, t, p){
+    var d = '', s, pos, v;
+    for(s = 0; s <= 28; s++){
+      pos = pointOnPlane(pl, s / 28, 0, t, p);
+      d += (s === 0 ? 'M' : 'L') + pt(pos);
     }
-    return d;
+    for(s = 1; s <= 6; s++){
+      v = s / 6;
+      pos = lerp(pl.corners[1], pl.corners[2], v);
+      pos.x += Math.sin(Math.PI * v) * (2 + pl.width * 0.004);
+      d += 'L' + pt(pos);
+    }
+    for(s = 1; s <= 28; s++){
+      pos = pointOnPlane(pl, 1 - s / 28, 1, t, p);
+      d += 'L' + pt(pos);
+    }
+    for(s = 1; s < 6; s++){
+      v = 1 - s / 6;
+      pos = lerp(pl.corners[0], pl.corners[3], v);
+      pos.x -= Math.sin(Math.PI * v) * (2 + pl.width * 0.004);
+      d += 'L' + pt(pos);
+    }
+    return d + 'Z';
   }
 
   function drawInstance(inst, t){
-    var cfg = inst.cfg;
+    var p = inst.scrollP;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var figH = inst.fig.offsetHeight || 264;
+    inst.svg.setAttribute('viewBox', '0 0 ' + vw + ' ' + (reduced ? figH : vh));
+    document.documentElement.style.setProperty('--expand', clamp01(p * 1.15).toFixed(3));
+    /* Idle breath: a 14 second camera oscillation worth about
+       two hundredths of a layer spacing, easing off as the
+       flight deepens. Scroll position does the real flying. */
+    var cam = mix(CAM0, CAM1, p)
+            + (reduced ? 0 : 0.018 * Math.sin(t * 0.4488) * (1 - 0.5 * p));
+    /* Resting anchor: the band centre as it sits at the top of
+       the page, recovered from the figure's current rect plus
+       how far the page has travelled. Reduced motion centres
+       the static stack in the band itself. */
+    var padX = vw <= 560 ? 20 : 28;
+    var s = (Math.min(764, vw) - 2 * padX) / 764;
+    var anchorOffset = reduced
+      ? figH / 2 - 168 * s
+      : inst.fig.getBoundingClientRect().top + travelled() + figH / 2 - 168 * s;
+
+    inst.planes.forEach(function(pl){ layerState(pl, t, p, cam, anchorOffset); });
+
+    /* Painter's order, far to near, so a passing plane sweeps
+       over the deeper ones. Re-append only when the order
+       changes. */
+    var sorted = inst.planes.slice().sort(function(a, b){ return b.d - a.d; });
+    var key = sorted.map(function(pl){ return pl.i; }).join(',');
+    if(key !== inst.orderKey){
+      inst.orderKey = key;
+      sorted.forEach(function(pl){ inst.svg.appendChild(pl.g); });
+      inst.pulses.forEach(function(pu){ inst.svg.appendChild(pu.sq); });
+    }
+
     inst.planes.forEach(function(pl){
-      var c = corners(cfg, pl.i, t, inst.phase);
-      pl.corners = c;
-      pl.poly.setAttribute('points', c.map(pt).join(' '));
-      var seed = pl.i * 1.37 + inst.phase;
-      pl.sketch.setAttribute('d', sketchPath(c, seed, t, 0, 0, cfg, pl.i, inst.phase));
-      pl.ghost.setAttribute('d', sketchPath(c, seed + 4.7, t, 2, 1.3, cfg, pl.i, inst.phase + 0.35));
-      pl.g.setAttribute('opacity',
-        (pl.baseOpacity * (0.88 + 0.12 * Math.sin(t * 0.045 + inst.phase + pl.i * 0.9))).toFixed(3));
-      /* laminae inside the layer, following the same terrain */
-      pl.inners.forEach(function(line, k){
-        var v = k === 0 ? 0.34 : 0.68;
+      if(pl.alpha < 0.008 || pl.d < -0.55){
+        pl.g.setAttribute('display', 'none');
+        pl.peakPoint = null;
+        return;
+      }
+      pl.g.removeAttribute('display');
+      pl.g.setAttribute('opacity', pl.alpha.toFixed(3));
+      pl.poly.setAttribute('points', pl.corners.map(pt).join(' '));
+      pl.poly.setAttribute('fill-opacity', pl.fillOpacity.toFixed(3));
+      pl.sketch.setAttribute('d', outlinePath(pl, t, p));
+      pl.sketch.setAttribute('stroke-width', (0.75 + 0.55 * pl.near).toFixed(2));
+      pl.laminae.forEach(function(lam, li){
+        var v = li === 0 ? 0.34 : 0.67;
         var pts = [];
         for(var s = 0; s <= 24; s++){
-          var u = 0.09 + 0.82 * (s / 24);
-          var p = pointOnPlane(c, u, v, pl.i, t, inst.phase, cfg);
-          p.y += Math.sin(u * 19 + seed * 3.1 + k * 2.4) * 0.55;
-          pts.push(pt(p));
+          pts.push(pt(pointOnPlane(pl, 0.06 + 0.88 * (s / 24), v, t, p)));
         }
-        line.setAttribute('points', pts.join(' '));
+        lam.setAttribute('points', pts.join(' '));
       });
-    });
-    /* connections between layers, bowed like contour or drainage
-       paths rather than ruled straight */
-    inst.drops.forEach(function(d){
-      var top = inst.planes[d.from].corners, next = inst.planes[d.from + 1].corners;
-      var a = pointOnPlane(top, d.frac, 1, d.from, t, inst.phase, cfg);
-      var b = pointOnPlane(next, d.frac, 0, d.from + 1, t, inst.phase, cfg);
-      var bow = Math.sin(d.seed * 12.9) * cfg.width * 0.028
-              + Math.sin(t * 0.03 + d.seed) * cfg.width * 0.008;
-      var mid = lerp(a, b, 0.5); mid.x += bow;
-      d.path.setAttribute('d',
-        'M' + pt(a) + 'Q' + pt(mid) + ' ' + pt(b));
-    });
-    inst.gridNodes.forEach(function(nd){
-      var c = inst.planes[nd.plane].corners;
-      var p = pointOnPlane(c, nd.u, 0, nd.plane, t, inst.phase, cfg);
-      nd.sq.setAttribute('x', (p.x - 1.5).toFixed(1));
-      nd.sq.setAttribute('y', (p.y - 1.5).toFixed(1));
-    });
-    /* peaks: closed contour rings breathing around a survey point
-       that drifts almost imperceptibly across its layer */
-    inst.peaks.forEach(function(pk, pi){
-      var c = inst.planes[pk.plane].corners;
-      var uc = pk.u + 0.045 * Math.sin(t * 0.019 + inst.phase + pi * 2.1);
-      var vc = pk.v + 0.06 * Math.sin(t * 0.023 + inst.phase * 1.3 + pi);
-      pk.rings.forEach(function(ring, k){
-        var breathe = 1 + 0.07 * Math.sin(t * 0.035 + k * 0.8 + inst.phase + pi);
-        var ru = (0.045 + k * 0.04) * breathe;
-        var rv = (0.22 + k * 0.18) * breathe;
+      /* Contour rings around the peak. Radii grow with the cube
+         of nearness, so rings sweep outward past the plane and
+         the viewport edges as the plane passes the camera. */
+      var uc = PEAK_U[pl.i] + 0.02 * Math.sin(t * 0.019 + phase + pl.i * 2.1);
+      var vc = 0.5 + 0.03 * Math.sin(t * 0.023 + phase * 1.3 + pl.i);
+      var ringGrow = 1 + 4.5 * Math.pow(pl.near, 3);
+      var ringGrowV = 1 + 2.8 * Math.pow(pl.near, 3);
+      pl.rings.forEach(function(ring, k){
+        var breathe = 1 + 0.04 * Math.sin(t * 0.035 + k * 0.8 + phase + pl.i);
+        var ru = (pl.i === MARKED ? 0.04 + k * 0.045 : 0.05 + k * 0.055) * ringGrow * breathe;
+        var rv = (pl.i === MARKED ? 0.18 + k * 0.16 : 0.22 + k * 0.2) * ringGrowV * breathe;
         var d = '';
         for(var s = 0; s <= 36; s++){
           var th = (s / 36) * 6.283;
-          var wob = 1 + 0.1 * Math.sin(3 * th + pk.plane * 1.7 + pi * 2.3 + t * 0.02)
-                      + 0.06 * Math.sin(5 * th - pi - t * 0.014);
-          var p = pointOnPlane(c, uc + ru * wob * Math.cos(th),
-                                  vc + rv * wob * Math.sin(th),
-                                  pk.plane, t, inst.phase, cfg);
-          d += (s === 0 ? 'M' : 'L') + pt(p);
+          var wob = 1 + 0.045 * Math.sin(3 * th + pl.i * 1.7 + t * 0.02)
+                      + 0.025 * Math.sin(5 * th - pl.i - t * 0.014);
+          var pos = pointOnPlane(pl, uc + ru * wob * Math.cos(th),
+                                     vc + rv * wob * Math.sin(th), t, p);
+          d += (s === 0 ? 'M' : 'L') + pt(pos);
         }
         ring.setAttribute('d', d + 'Z');
+        ring.setAttribute('stroke-width', (0.65 + 0.45 * pl.near).toFixed(2));
+        ring.style.opacity = ((pl.i === MARKED ? 0.3 : 0.25) + 0.38 * pl.near).toFixed(3);
       });
-      var center = pointOnPlane(c, uc, vc, pk.plane, t, inst.phase, cfg);
-      pk.node.setAttribute('x', (center.x - 2).toFixed(1));
-      pk.node.setAttribute('y', (center.y - 2).toFixed(1));
-      pk.tickH.setAttribute('x1', (center.x - 7).toFixed(1));
-      pk.tickH.setAttribute('y1', center.y.toFixed(1));
-      pk.tickH.setAttribute('x2', (center.x + 7).toFixed(1));
-      pk.tickH.setAttribute('y2', center.y.toFixed(1));
-      pk.tickV.setAttribute('x1', center.x.toFixed(1));
-      pk.tickV.setAttribute('y1', (center.y - 7).toFixed(1));
-      pk.tickV.setAttribute('x2', center.x.toFixed(1));
-      pk.tickV.setAttribute('y2', (center.y + 7).toFixed(1));
+      pl.peakPoint = pointOnPlane(pl, uc, vc, t, p);
+      var peakSize = 3 + 3.5 * pl.near;
+      pl.peakNode.setAttribute('width', peakSize.toFixed(1));
+      pl.peakNode.setAttribute('height', peakSize.toFixed(1));
+      pl.peakNode.setAttribute('x', (pl.peakPoint.x - peakSize / 2).toFixed(1));
+      pl.peakNode.setAttribute('y', (pl.peakPoint.y - peakSize / 2).toFixed(1));
+      var edge = pointOnPlane(pl, NODE_U[pl.i], 0, t, p);
+      var edgeSize = 2.5 + 3 * pl.near;
+      pl.edgeNode.setAttribute('width', edgeSize.toFixed(1));
+      pl.edgeNode.setAttribute('height', edgeSize.toFixed(1));
+      pl.edgeNode.setAttribute('x', (edge.x - edgeSize / 2).toFixed(1));
+      pl.edgeNode.setAttribute('y', (edge.y - edgeSize / 2).toFixed(1));
     });
-    /* activation percolating down through the stack, layer to layer */
-    inst.pulses.forEach(function(pu, pi){
-      var u = [0.18, 0.52, 0.86][pi % 3];
-      var f = (pu.base + t * 0.018) % 1;
-      var lf = f * (cfg.planes - 1);
-      var i = Math.min(cfg.planes - 2, Math.floor(lf));
-      var a = pointOnPlane(inst.planes[i].corners, u, 0.5, i, t, inst.phase, cfg);
-      var b = pointOnPlane(inst.planes[i + 1].corners, u, 0.5, i + 1, t, inst.phase, cfg);
-      var pos = lerp(a, b, lf - i);
-      pu.sq.setAttribute('x', (pos.x - 1.75).toFixed(1));
-      pu.sq.setAttribute('y', (pos.y - 1.75).toFixed(1));
-      pu.sq.setAttribute('opacity', (0.1 + 0.4 * Math.sin(f * Math.PI)).toFixed(2));
+
+    /* Connections between successive peaks: they stretch and
+       converge toward the vanishing point as the camera moves,
+       which is where the parallax reads most clearly. */
+    inst.drops.forEach(function(dr){
+      var a = inst.planes[dr.from], b = inst.planes[dr.from + 1];
+      if(!a.peakPoint || !b.peakPoint){
+        dr.path.setAttribute('display', 'none');
+        return;
+      }
+      dr.path.removeAttribute('display');
+      var mid = lerp(a.peakPoint, b.peakPoint, 0.5);
+      mid.x += Math.sin(t * 0.03 + dr.from * 1.31) * 3;
+      dr.path.setAttribute('d', 'M' + pt(a.peakPoint) + 'Q' + pt(mid) + ' ' + pt(b.peakPoint));
+      dr.path.setAttribute('opacity', (Math.min(a.alpha, b.alpha) * 0.35).toFixed(3));
+    });
+
+    /* Pulses travel from just ahead of the camera into the
+       depth, shrinking and fading as they recede between the
+       peaks. */
+    inst.pulses.forEach(function(pu){
+      var f = (pu.base + t * 0.02) % 1;
+      var depthPos = cam + 0.5 + f * 2.2;
+      var i = Math.floor(depthPos);
+      if(reduced || i < 0 || i >= PLANES - 1 ||
+         !inst.planes[i].peakPoint || !inst.planes[i + 1].peakPoint){
+        pu.sq.setAttribute('display', 'none');
+        return;
+      }
+      pu.sq.removeAttribute('display');
+      var pos = lerp(inst.planes[i].peakPoint, inst.planes[i + 1].peakPoint, depthPos - i);
+      var size = 3.5 - 1.5 * f;
+      pu.sq.setAttribute('width', size.toFixed(1));
+      pu.sq.setAttribute('height', size.toFixed(1));
+      pu.sq.setAttribute('x', (pos.x - size / 2).toFixed(1));
+      pu.sq.setAttribute('y', (pos.y - size / 2).toFixed(1));
+      pu.sq.setAttribute('opacity', (0.32 * Math.sin(f * Math.PI)).toFixed(3));
     });
   }
 
-  instances.forEach(function(inst){ drawInstance(inst, 0); });
+  var lastT = 0;
+  function activeInst(){ return byName[activeName] || instances[0]; }
+
+  /* A fresh view starts at the top with the flight reset: the
+     router has already scrolled back up, so recapture the home
+     position from the settled layout and redraw contained. */
+  document.addEventListener('strata:show', function(){
+    var inst = activeInst();
+    if(!inst) return;
+    inst.scrollP = 0;
+    mainHomeTop = mainEl.getBoundingClientRect().top;
+    drawInstance(inst, lastT);
+  });
+
+  var first = activeInst();
+  if(first){
+    first.scrollP = reduced ? 0 : scrollTarget();
+    drawInstance(first, 0);
+  }
 
   if(!reduced && instances.length){
     var start = null;
     function frame(now){
       if(start === null) start = now;
       var t = (now - start) / 1000;
+      lastT = t;
       if(!document.hidden){
-        instances.forEach(function(inst){ if(inst.visible) drawInstance(inst, t); });
+        var inst = activeInst();
+        if(inst){
+          var target = scrollTarget();
+          inst.scrollP += (target - inst.scrollP) * 0.075;
+          if(Math.abs(target - inst.scrollP) < 0.0005) inst.scrollP = target;
+          drawInstance(inst, t);
+        }
       }
       requestAnimationFrame(frame);
     }
