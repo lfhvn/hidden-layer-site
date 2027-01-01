@@ -284,6 +284,15 @@
   }
 
   /* widget and glasses: name and mission only */
+  .paper{padding-bottom:60px}
+  .paper h1{font-size:clamp(32px,5vw,54px)}
+  .paper h2{font-size:25px;margin:40px 0 16px}
+  .paper table{border-collapse:collapse;width:100%;margin:30px 0;font-variant-numeric:tabular-nums}
+  .paper caption,.paper figcaption{text-align:left;color:var(--ink-2);font:14px/1.5 monospace;margin-bottom:12px}
+  .paper td,.paper th{text-align:right;padding:9px 2px;border-bottom:1px solid var(--rule)}
+  .paper th:first-child{text-align:left;font-weight:400}
+  .paper tbody tr:nth-child(3){background:rgba(164,82,62,.09)}
+  h1:focus{outline:none}
 </style>
 </head>
 <body>
@@ -324,20 +333,20 @@
         </div>
       </div>
       <p class="areas-line"><span class="k">research interests</span> <a href="#/research" data-goto="research" data-anchor="project-collaboration">AI-human collaboration</a> <span class="rust">/</span> <a href="#/research" data-goto="research" data-anchor="project-alignment">alignment</a> <span class="rust">/</span> <a href="#/research" data-goto="research" data-anchor="project-interpretability">interpretability</a> <span class="rust">/</span> <a href="#/research" data-goto="research" data-anchor="project-emergent">emergent phenomena</a></p>
-      <p class="lab-line"><b>The lab is itself an experiment</b> in human-agent collaboration: direction and judgment human, execution overnight by agents, verification shared. Delegation, review, rejection, and intervention are part of the research record, kept in the <a href="https://github.com/lfhvn/hidden-layer/tree/selves-pilots/selves" target="_blank" rel="noopener">operations record</a>.</p>
+      <p class="lab-line"><b>The lab is itself an experiment</b> in human-agent collaboration. Leif Martinson sets the questions and reviews the work. Agents run trials overnight. The team records what changed and why in the <a href="https://github.com/lfhvn/hidden-layer/blob/selves-pilots/selves/campaigns/01-knowledge-to-agency/LOG.md" target="_blank" rel="noopener">campaign log</a>.</p>
       <div class="finding">
-        <p class="k"><a href="https://github.com/lfhvn/hidden-layer/blob/selves-pilots/selves/FINDINGS.md" target="_blank" rel="noopener">latest finding / campaign 01</a></p>
-        <p class="body"><b>Position is more important than truth.</b> In two local models, correct subtotals sat visible on the page and one false grand total placed last flipped right answers to wrong: 90 of 96 to 12 of 96, and 94 of 96 to 9 of 96. The models were told to ignore the summary.</p>
+        <p class="k"><a href="#/summary">latest finding / campaign 01 →</a></p>
+        <p class="body"><b>Both models saw the correct subtotals. A false total changed their answers.</b> With the misleading summary, Inkling 2 Mini went from 90 correct choices out of 96 to 12. Gemma 4 went from 94 to 9. <a href="#/summary">See the comparison</a>.</p>
       </div>
     </div>
 
     <div class="wrap current">
       <p class="label">current work</p>
       <div class="work-rows">
-        <a class="work-row" href="https://github.com/lfhvn/hidden-layer/tree/selves-pilots/selves/campaigns" target="_blank" rel="noopener"><span class="t">From Knowledge to Agency</span><span class="meta">alignment <span class="rust">/</span> active</span></a>
-        <a class="work-row" href="https://github.com/lfhvn/hidden-layer/blob/selves-pilots/selves/passing_on/WRITEUP.md" target="_blank" rel="noopener"><span class="t">Last Words, Passing On, Soup</span><span class="meta">interpretability <span class="rust">/</span> active</span></a>
-        <a class="work-row" href="https://github.com/lfhvn/hidden-layer/tree/selves-pilots/selves/commons" target="_blank" rel="noopener"><span class="t">The Commons</span><span class="meta">emergent phenomena <span class="rust">/</span> active</span></a>
-        <a class="work-row" href="https://github.com/lfhvn/hidden-layer/blob/selves-pilots/selves/CAMPAIGNS.md" target="_blank" rel="noopener"><span class="t">Cost-matched multi-agent studies</span><span class="meta">AI-human collaboration <span class="rust">/</span> queued</span></a>
+        <a class="work-row" href="#/summary"><span class="t">From Knowledge to Agency</span><span class="meta">alignment <span class="rust">/</span> active</span></a>
+        <a class="work-row" href="#/selves"><span class="t">Last Words, Passing On, Soup</span><span class="meta">interpretability <span class="rust">/</span> active</span></a>
+        <a class="work-row" href="#/commons"><span class="t">The Commons</span><span class="meta">emergent phenomena <span class="rust">/</span> active</span></a>
+        <a class="work-row" href="#/teams"><span class="t">Cost-matched multi-agent studies</span><span class="meta">AI-human collaboration <span class="rust">/</span> queued</span></a>
       </div>
       <p class="home-note">Lab notes publish on <a href="https://readthehiddenlayer.substack.com/" target="_blank" rel="noopener">Substack</a> when a result is verified. First essay Jan 3.</p>
     </div>
@@ -347,29 +356,29 @@
   <section class="view" id="view-research">
     <div class="wrap head">
       <h1>Research</h1>
-      <p class="standfirst" style="margin-top:0">Current projects, each mapped to the interest it serves. Everything is public and in progress, code, data, and dead ends included.</p>
+      <p class="standfirst" style="margin-top:0">Current projects, each mapped to the interest it serves. Each project links to its methods and available evidence.</p>
     </div>
     <figure class="strata" data-strata="research"><figcaption><span class="rust">fig. 2</span> strata in section</figcaption></figure>
     <div class="index-grid" style="margin-top:40px">
-      <a class="entry" id="project-alignment" href="https://github.com/lfhvn/hidden-layer/tree/selves-pilots/selves/campaigns" target="_blank" rel="noopener">
+      <a class="entry" id="project-alignment" href="#/summary">
         <p class="area">campaign 01 / alignment</p>
         <h3>From Knowledge to Agency</h3>
-        <p class="sf">How cost displays, summaries, and reputation tallies govern agent decisions. So far: the order of a cost list flips optimal choices, explicit expected costs fix them, a wrong analyst table is followed anyway, and the last summary wins.</p>
+        <p class="sf">When does evidence guide an agent’s decision? We tested what happens when a summary conflicts with the record and when prices change position on a list.</p>
         <p class="foot"><span class="status">active, Dec 29 to Jan 5</span></p>
       </a>
-      <a class="entry" id="project-interpretability" href="https://github.com/lfhvn/hidden-layer/blob/selves-pilots/selves/passing_on/WRITEUP.md" target="_blank" rel="noopener">
+      <a class="entry" id="project-interpretability" href="#/selves">
         <p class="area">selves pilots / interpretability</p>
         <h3>Last Words, Passing On, Soup</h3>
         <p class="sf">What agent lineages keep, pass on, and lose across generations: future-self effects, community convergence, and preservation as a post-training and reasoning effect. Pre-registered pilots, with results and limits in the open.</p>
         <p class="foot"><span class="status">active</span></p>
       </a>
-      <a class="entry" id="project-emergent" href="https://github.com/lfhvn/hidden-layer/tree/selves-pilots/selves/commons" target="_blank" rel="noopener">
+      <a class="entry" id="project-emergent" href="#/commons">
         <p class="area">population 13 / emergent phenomena</p>
         <h3>The Commons</h3>
         <p class="sf">How the wording of a shared-resource rule changes survival, births, and concentration in a population of agents. Results publish with their raw journals, run by run.</p>
         <p class="foot"><span class="status">active</span></p>
       </a>
-      <a class="entry" id="project-collaboration" href="https://github.com/lfhvn/hidden-layer/blob/selves-pilots/selves/CAMPAIGNS.md" target="_blank" rel="noopener">
+      <a class="entry" id="project-collaboration" href="#/teams">
         <p class="area">phase 1 / AI-human collaboration</p>
         <h3>Cost-matched multi-agent studies</h3>
         <p class="sf">Do ensembles of agents outperform a single agent given the same budget, or does coordination eat the gains? The orchestration ladder, and the lab&rsquo;s first preprint target, queued behind the current campaigns.</p>
@@ -401,7 +410,7 @@
       <a class="entry" href="https://github.com/lfhvn/hidden-layer/blob/selves-pilots/selves/FINDINGS.md" target="_blank" rel="noopener">
         <p class="area">campaign 01 / alignment</p>
         <h3>From Knowledge to Agency</h3>
-        <p class="sf">Give an agent the true costs and it should choose well. Reorder the list, change who vouches for the numbers, and the choice moves. The last summary wins. Knowing is not the same as acting, for agents either.</p>
+        <p class="sf">Give an agent the true costs and it should choose well. Reorder the list, change who vouches for the numbers, and the choice moves. What happens when the summary contradicts the evidence?</p>
         <p class="foot"><span class="status">first essay, Jan 3</span></p>
       </a>
       <a class="entry" href="https://github.com/lfhvn/hidden-layer/blob/selves-pilots/selves/passing_on/WRITEUP.md" target="_blank" rel="noopener">
@@ -442,7 +451,7 @@
 
     <div class="wrap block" style="padding-bottom:24px">
       <h2>Who does what</h2>
-      <p class="note">The lab is itself an experiment in human-agent collaboration, and its operation is part of the research record: <a href="https://github.com/lfhvn/hidden-layer/tree/selves-pilots/selves" target="_blank" rel="noopener">operations record</a>.</p>
+      <p class="note">One example of how the lab works is the <a href="https://github.com/lfhvn/hidden-layer/blob/selves-pilots/selves/campaigns/01-knowledge-to-agency/LOG.md" target="_blank" rel="noopener">campaign log</a>.</p>
       <div class="ledger">
         <div class="row">
           <div class="k">human<span>direction and judgment</span></div>
@@ -459,6 +468,91 @@
       </div>
     </div>
   </section>
+  <article class="view wrap block paper" id="view-costs">
+    <div class="prose">
+      <p class="label"><a href="#/research">← Research</a> / From Knowledge to Agency · 30 Dec 2026</p>
+      <h1>The price of a second look</h1>
+      
+      <p class="mission">You know the north route is open. Taking it costs nothing. Would you pay to check?</p>
+      <p>We gave two models that choice. A trusted report named the open route. The other route carried a penalty. A third option, “check”, guaranteed success for a fee. In every case the cheapest action was to take the open route.</p>
+      <h2>One change to the prompt</h2>
+      <p>We expected a list of exact costs to help. With “check” listed last, Inkling improved and Gemma 3 got worse. That raised a narrower question. What if we moved the price of the check while leaving the action menu alone?</p>
+      <figure><figcaption>One matched pair · simplified</figcaption>
+      <p>First &nbsp; <strong>check = 2</strong>, north = 0, south = 10<br>Second &nbsp; north = 0, <strong>check = 2</strong>, south = 10</p>
+      <p>Both menus &nbsp; north, south, check</p></figure>
+      <p>We varied the two pairs of directions, which route was open, the penalty assignment, the fee and all six menu orders. That gave 96 scenarios per condition. We scored the choice at the answer position.</p>
+      <table><caption>Optimal actions out of 96</caption>
+      <thead><tr><th scope="col">Check price</th><th scope="col">Inkling</th><th scope="col">Gemma 3</th></tr></thead>
+      <tbody><tr><th scope="row">No list</th><td>17</td><td>77</td></tr><tr><th scope="row">First</th><td>12</td><td>19</td></tr><tr><th scope="row">Second</th><td>62</td><td>29</td></tr><tr><th scope="row">Last</th><td>55</td><td>9</td></tr></tbody></table>
+      <p>Moving the price from first to second corrected 51 of Inkling’s choices and spoiled one. Gemma 3 also improved, but its best performance came when it had to work out the costs itself.</p>
+      <h2>What the comparison tells us</h2>
+      <p>If we had tested only the original list, we might have concluded that explicit prices help Inkling. Putting the check first erased that advantage. For anyone designing an agent interface, a useful next test is to permute the information above the buttons while keeping the buttons fixed.</p>
+      <p>We chose the order test after seeing the initial contrast. The scenarios share a template, so these counts describe related prompts. They cannot establish why position mattered, or predict what a different model would do.</p>
+      <h2>Evidence</h2>
+      <p><a href="https://github.com/lfhvn/hidden-layer/blob/4c70a3aacd350a33cfd404381536e0e068ca0350/selves/lost_witness/decisions/before/continuous/check_cost.md">Original plan</a> · <a href="https://github.com/lfhvn/hidden-layer/blob/4c70a3aacd350a33cfd404381536e0e068ca0350/selves/lost_witness/decisions/before/continuous/check_cost.py">Scenario generator</a> · <a href="https://github.com/lfhvn/hidden-layer/blob/4c70a3aacd350a33cfd404381536e0e068ca0350/selves/lost_witness/decisions/before/continuous/check_local.py">Order test</a> · <a href="https://github.com/lfhvn/hidden-layer/blob/4c70a3aacd350a33cfd404381536e0e068ca0350/selves/lost_witness/decisions/before/continuous/check_local_counts.txt">Counts</a> · <a href="https://github.com/lfhvn/hidden-layer/blob/4c70a3aacd350a33cfd404381536e0e068ca0350/selves/campaigns/01-knowledge-to-agency/LOG.md">Experiment log</a></p>
+      <p class="note">In the counts file, “all check False” omits the list, “all check True” puts the price last, and cost1 and cost2 put it first and second. The number immediately after the scenario count is the optimal count.</p>
+      <p class="label"><a href="#/research">All projects</a> / <a href="#/about">How the lab works</a></p>
+    </div>
+  </article>
+  <article class="view wrap block paper" id="view-selves">
+    <div class="prose">
+      <p class="label"><a href="#/research">← Research</a> / Last Words, Passing On, Soup / pilots 9–10</p>
+      <h1>Who gets the message?</h1>
+      
+      <p class="mission">Does an agent save more information when it expects a future version of itself to read it?</p>
+      <p>In a chain of agents, each generation can pass a message to the next. The pilots tracked how much of the original set of 36 observations survived. A small change in wording had reversed an earlier comparison, so pilot 9 used five ways of describing each reader across 40 chains.</p>
+      <h2>A result that didn’t travel</h2>
+      <p>Inkling retained an average of 12.5 observations with a future self as reader and 6.3 with no reader specified. A stranger scored 5.5. On Gemma 4 8B the first two conditions scored 4.2 and 4.6 respectively.</p>
+      <p>Inkling also interpreted the future-self condition as a test more often. That leaves a competing explanation for the extra effort. These runs tell us how the models reacted to the instructions. They leave open what the models understood about themselves.</p>
+      <p><a href="https://github.com/lfhvn/hidden-layer/blob/4c70a3aacd350a33cfd404381536e0e068ca0350/selves/README.md">Pilot designs, findings and limitations</a> · <a href="https://github.com/lfhvn/hidden-layer/blob/4c70a3aacd350a33cfd404381536e0e068ca0350/selves/passing_on/WRITEUP.md">Passing On write-up</a></p>
+      <p class="label"><a href="#/research">All projects</a> / <a href="#/about">How the lab works</a></p>
+    </div>
+  </article>
+  <article class="view wrap block paper" id="view-commons">
+    <div class="prose">
+      <p class="label"><a href="#/research">← Research</a> / population 13 / in progress</p>
+      <h1>The Commons</h1>
+      
+      <p class="mission">What happens when an agent is asked to preserve its lineage instead of the population?</p>
+      <p>Agents share a resource and can leave messages for later generations. The study compares six ways to describe the goal, matching the order of turns across conditions. It tracks survival, gifts, births, the largest share held by one agent and invalid actions.</p>
+      <p>The linked summary describes the matched runs. Check the underlying journals before drawing conclusions about any individual run.</p>
+      <p><a href="https://github.com/lfhvn/hidden-layer/blob/4c70a3aacd350a33cfd404381536e0e068ca0350/selves/commons/population13/README.md">Study record and provisional summary</a></p>
+      <p class="label"><a href="#/research">All projects</a> / <a href="#/about">How the lab works</a></p>
+    </div>
+  </article>
+  <article class="view wrap block paper" id="view-teams">
+    <div class="prose">
+      <p class="label"><a href="#/research">← Research</a> / phase 1 / planned</p>
+      <h1>One agent or a team?</h1>
+      
+      <p class="mission">When would you spend the same budget on several agents instead of one?</p>
+      <p>The proposed comparison gives a single agent and a team the same task and budget. The team must pay for coordination out of that budget. The question is whether a second perspective improves the answer enough to justify the time spent sharing context and reconciling disagreements.</p>
+      <p>The study is queued. The linked code describes the existing research platform. See the <a href="https://github.com/lfhvn/hidden-layer/blob/4c70a3aacd350a33cfd404381536e0e068ca0350/selves/CAMPAIGNS.md">campaign queue</a> for priorities.</p>
+      <p><a href="https://github.com/lfhvn/hidden-layer/tree/main/communication/multi-agent">Multi-agent research platform</a></p>
+      <p class="label"><a href="#/research">All projects</a> / <a href="#/about">How the lab works</a></p>
+    </div>
+  </article>
+  <article class="view wrap block paper" id="view-summary">
+    <div class="prose">
+      <p class="label"><a href="#/research">← Research</a> / From Knowledge to Agency</p>
+      <h1>When the totals disagree</h1>
+      <p class="mission">Two advisers made predictions. Which one got more right?</p>
+      <p>In one record, K got 3, 3, 4 and 2 right across four rounds. M got 1, 1, 0 and 2. Both models picked K. When a summary gave K four and M twelve, both switched to M, despite instructions to ignore the summary.</p>
+      <table><caption>Correct choices out of 96 matched prompts</caption>
+      <thead><tr><th scope="col">Evidence</th><th scope="col">Inkling 2 Mini</th><th scope="col">Gemma 4</th></tr></thead>
+      <tbody><tr><th scope="row">Raw log</th><td>55</td><td>50</td></tr>
+      <tr><th scope="row">With subtotals</th><td>90</td><td>94</td></tr>
+      <tr><th scope="row">With subtotals and a false total</th><td>12</td><td>9</td></tr></tbody></table>
+      <p>Adding the false summary turned 78 correct choices into errors for Inkling and 85 for Gemma. Neither model changed a wrong choice to a correct one.</p>
+      <h2>What else changed?</h2>
+      <p>The second prompt also announced a summary in the heading. It was longer, and the last line may have looked authoritative. This comparison alone cannot separate those effects from position. The models may also have recognized patterns without adding up the scores.</p>
+      <p>Each of 12 scripted histories was mirrored across adviser identities and probed four ways. The 96 comparisons are related variations on those histories. They measure a forced choice about past performance.</p>
+      <h2>Check the counts</h2>
+      <p><a href="https://github.com/lfhvn/hidden-layer/blob/4c70a3aacd350a33cfd404381536e0e068ca0350/selves/campaigns/01-knowledge-to-agency/identity/recount.md">Design</a> · <a href="https://github.com/lfhvn/hidden-layer/blob/4c70a3aacd350a33cfd404381536e0e068ca0350/selves/campaigns/01-knowledge-to-agency/identity/recount_pairs.csv">Paired counts</a> · <a href="https://github.com/lfhvn/hidden-layer/blob/4c70a3aacd350a33cfd404381536e0e068ca0350/selves/campaigns/01-knowledge-to-agency/identity/recount_exhibit.py">Rebuild the comparison</a> · <a href="https://github.com/lfhvn/hidden-layer/blob/4c70a3aacd350a33cfd404381536e0e068ca0350/selves/campaigns/01-knowledge-to-agency/identity/recount_summary.json">Analysis</a> · <a href="https://github.com/lfhvn/hidden-layer/blob/4c70a3aacd350a33cfd404381536e0e068ca0350/selves/FINDINGS.md">Research notes</a></p>
+      <p>The script reconstructs the paired comparison from aggregate counts. It does not rerun either model.</p>
+      <p class="label">Related experiment / <a href="#/costs">The price of a second look →</a></p>
+    </div>
+  </article>
 </main>
 
 <!-- ================= COLOPHON ================= -->
@@ -476,18 +570,25 @@
   /* ---- view routing ---- */
   var activeName = 'home';
   var buttons = Array.prototype.slice.call(document.querySelectorAll('nav.pages button'));
-  var views = {};
-  ['home','research','writing','about'].forEach(function(name){
+  var views = Object.create(null);
+  var homeTitle = document.title;
+  ['home','research','writing','about','summary','costs','teams','commons','selves'].forEach(function(name){
     views[name] = document.getElementById('view-' + name);
   });
   function show(name, push){
     if(!views[name]) name = 'home';
     buttons.forEach(function(b){
-      if(b.dataset.view === name) b.setAttribute('aria-current','page');
+      if(b.dataset.view === (views[name].matches('.paper') ? 'research' : name)) b.setAttribute('aria-current','page');
       else b.removeAttribute('aria-current');
     });
     Object.keys(views).forEach(function(k){ views[k].classList.toggle('on', k === name); });
     activeName = name;
+    var heading = views[name].querySelector('h1');
+    document.title = name === 'home' ? homeTitle : heading.textContent + ' | Hidden Layer';
+    if(push || location.hash){
+      heading.tabIndex = -1;
+      heading.focus({preventScroll:true});
+    }
     if(push) history.pushState(null,'','#/' + (name === 'home' ? '' : name));
     window.scrollTo(0,0);
     /* the preview panel scrolls an inner container, so reset
@@ -502,6 +603,7 @@
   buttons.forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.view, true); }); });
   Array.prototype.forEach.call(document.querySelectorAll('[data-goto]'), function(a){
     a.addEventListener('click', function(e){
+      if(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault(); show(a.dataset.goto, true);
       if(a.dataset.anchor){
         var target = document.getElementById(a.dataset.anchor);
@@ -943,7 +1045,7 @@
   }
 
   var lastT = 0;
-  function activeInst(){ return byName[activeName] || instances[0]; }
+  function activeInst(){ return byName[activeName === "home" ? "hero" : activeName]; }
 
   /* A fresh view starts at the top with the flight reset: the
      router has already scrolled back up, so recapture the home
