@@ -4,6 +4,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f4f4f1'/%3E%3Cg fill='none' stroke='%233d3d39' stroke-width='2'%3E%3Cpath d='M6 20 C20 14 34 24 58 17'/%3E%3Cpath d='M6 32 C20 26 34 36 58 29' stroke='%23a4523e'/%3E%3Cpath d='M6 44 C20 38 34 48 58 41'/%3E%3C/g%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Benne&display=swap" rel="stylesheet" />
 <title>Hidden Layer: studying the hidden topology of intelligence</title>
 <link rel="canonical" href="https://hidden-layer.com/" />
 <meta property="og:type" content="website" />
@@ -28,6 +31,7 @@
     --sheet:rgba(244,244,241,.52);
     --expand:0;
     --serif:Charter,"Bitstream Charter","Iowan Old Style",Georgia,serif;
+    --display:"Benne",Charter,"Bitstream Charter","Iowan Old Style",Georgia,serif;
     --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
   }
   @media (prefers-color-scheme: dark){
@@ -62,9 +66,16 @@
   .mono,.label,.contact,nav.pages,.entry .area,.entry .foot,.legal,.dual .k,.work-row .meta{
     font-family:var(--mono);
   }
-  /* titles in mono, body in serif: a lab journal, not a terminal */
+  /* titles in Benne, a formal print face with a book-plate
+     character; body stays Charter, mono only for the apparatus
+     (nav, labels, indexes, metadata, figure marks). Benne ships
+     in a single regular weight, so hierarchy comes from generous
+     size and tight tracking, never synthetic bold or oblique.
+     Sized up throughout so its fine strokes read on screen,
+     in dark mode, and at phone widths. */
   h1,.wordmark,.block > h2,.entry h3,.work-row .t,.method h3{
-    font-family:var(--mono);font-weight:500;letter-spacing:-.035em;
+    font-family:var(--display);font-weight:400;letter-spacing:-.01em;
+    font-synthesis:none;
   }
   a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--link-rule);text-underline-offset:3px}
   a:visited{color:var(--ink)}
@@ -147,8 +158,8 @@
   }
   .brand{display:flex;align-items:center;gap:14px;text-decoration:none}
   .brand:hover{background:none;color:var(--ink)}
-  .wordmark{font-size:15.5px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
-  .wordmark .thin{color:var(--ink-2);font-weight:400}
+  .wordmark{font-size:25px;letter-spacing:-.01em;line-height:1;white-space:nowrap}
+  .wordmark .thin{color:var(--ink-2)}
   nav.pages{display:flex;align-items:center;gap:clamp(14px,2.6vw,28px);font-size:13px;flex-wrap:wrap}
   nav.pages button{color:var(--ink-2);padding:10px 0;min-height:44px}
   nav.pages button:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
@@ -160,9 +171,9 @@
   .label{font-size:13px;letter-spacing:.02em;color:var(--ink-2);margin:0 0 14px}
   .label .rust{color:var(--accent)}
   h1{
-    font-size:clamp(34px,5vw,52px);line-height:1.14;margin:0 0 20px;text-wrap:balance;
+    font-size:clamp(54px,7.6vw,82px);line-height:1.02;letter-spacing:-.012em;margin:0 0 18px;text-wrap:balance;
   }
-  .view:not(#view-home) h1{font-size:clamp(30px,4.2vw,42px)}
+  .view:not(#view-home) h1{font-size:clamp(46px,6vw,64px);margin-bottom:16px}
   .mission{font-size:clamp(22px,2.8vw,28px);font-weight:400;font-style:italic;line-height:1.42;margin:0;max-width:28em}
   .standfirst{font-size:18px;line-height:1.62;color:var(--ink-2);max-width:36em;margin:18px 0 0}
   .dual{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);margin-top:40px;padding-top:32px;border-top:1px solid var(--rule)}
@@ -196,14 +207,14 @@
     padding:18px 4px;border-bottom:1px solid var(--rule);
   }
   .work-row:hover{background:var(--cell-hover);color:var(--ink)}
-  .work-row .t{font-size:17.5px;line-height:1.45}
+  .work-row .t{font-size:23.5px;line-height:1.26}
   .work-row:hover .t{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--link-rule)}
   .work-row .meta{margin-left:auto;text-align:right;font-size:12.5px;color:var(--ink-2);white-space:nowrap}
   .work-row .meta .rust{color:var(--accent)}
   .home-note{color:var(--ink-2);font-size:16px;margin:24px 0 0}
   .director{font-size:16px;color:var(--ink-2);margin:36px 0 0;padding-top:20px;border-top:1px solid var(--rule)}
   .block{padding-top:48px;padding-bottom:8px}
-  .block > h2{font-size:clamp(21px,2.6vw,26px);line-height:1.32;margin:0 0 14px}
+  .block > h2{font-size:clamp(31px,3.8vw,38px);line-height:1.14;margin:0 0 14px}
   .block > .note{color:var(--ink-2);max-width:40em;margin:0 0 36px}
 
   /* ---------- full-bleed ruled index ---------- */
@@ -222,7 +233,7 @@
   a.entry:hover{background:var(--cell-hover);color:var(--ink)}
   a.entry:hover h3{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
   .entry .area{font-size:12.5px;color:var(--accent);margin:0 0 16px}
-  .entry h3{font-size:clamp(18px,1.9vw,20.5px);line-height:1.48;margin:0 0 14px;text-wrap:balance}
+  .entry h3{font-size:clamp(25px,2.7vw,28px);line-height:1.22;margin:0 0 14px;text-wrap:balance}
   .entry .sf{color:var(--ink-2);font-size:16.5px;line-height:1.66;margin:0 0 28px}
   .entry .foot{margin-top:auto;font-size:12.5px;line-height:1.7;color:var(--ink-2)}
   .entry .foot .status{color:var(--ink)}
@@ -233,7 +244,7 @@
   .method .step{padding:26px 32px 8px 0}
   .method .step + .step{border-left:1px solid var(--rule);padding-left:32px}
   .method .when{font-family:var(--mono);font-size:12.5px;color:var(--accent)}
-  .method h3{font-size:18px;line-height:1.4;margin:12px 0 10px}
+  .method h3{font-size:24px;line-height:1.24;margin:12px 0 10px}
   .method p{color:var(--ink-2);font-size:16.5px;line-height:1.66;margin:0}
   .ledger{border-top:1px solid var(--rule)}
   .ledger .row{display:grid;grid-template-columns:minmax(150px,3fr) 9fr;gap:clamp(20px,4vw,56px);padding:24px 0;border-bottom:1px solid var(--rule);align-items:baseline}
@@ -277,7 +288,8 @@
     .masthead-in{padding:14px 20px}
     .colophon-in{padding:24px 20px 32px}
     .head{padding-top:36px}
-    nav.pages{gap:16px}
+    .wordmark{font-size:22px}
+    nav.pages{gap:14px;font-size:12.5px}
     .work-row{flex-wrap:wrap;gap:4px 16px}
     .work-row .meta{margin-left:0;text-align:left;width:100%;white-space:normal}
     .areas-line .k{display:block;margin:0 0 6px}
