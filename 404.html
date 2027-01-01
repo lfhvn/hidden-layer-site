@@ -45,6 +45,10 @@
       --sheet:rgba(29,29,27,.52);
     }
   }
+    --bg:#000000; --ink:#e6e6e6; --ink-2:#bcbcbc; --rule:#3d3d3d; --accent:rgba(224,160,142,.9);
+    --strata:rgba(230,230,230,.78); --link-rule:rgba(230,230,230,.4);
+    --plane-fill:rgba(0,0,0,.6); --cell-hover:#111111; --sheet:rgba(0,0,0,.6);
+  }
   *{box-sizing:border-box;border-radius:0 !important}
   html{background:var(--bg);overflow-x:hidden;overflow-x:clip}
   body{
@@ -92,7 +96,7 @@
   .index-grid{background:var(--sheet)}
   figure.strata{
     position:relative;z-index:0;color:var(--strata);
-    margin:32px auto 0;width:min(864px,calc(100% - 56px));
+    margin:32px auto 44px;width:min(864px,calc(100% - 56px));
     height:clamp(152px,29vw,264px);
     pointer-events:none;
   }
@@ -109,6 +113,19 @@
   .strata .node{fill:var(--ink);opacity:.5}
   .strata .node-accent{fill:var(--accent);opacity:.9}
   .strata .pulse{fill:var(--accent)}
+  /* plate mark, not a caption: tiny letterspaced mono set
+     below the figure band at the measure edge, with clear
+     space above it from the strata lines and below it before
+     the following text (the figure's bottom margin plus the
+     next block's own spacing). Fades out as the flight begins. */
+  .strata figcaption{
+    position:absolute;left:0;top:calc(100% + 20px);z-index:1;pointer-events:none;
+    font-family:var(--mono);font-size:9.5px;line-height:1;
+    letter-spacing:.13em;word-spacing:.3em;text-transform:lowercase;
+    color:var(--ink-2);white-space:nowrap;
+    opacity:calc((1 - var(--expand,0) * 1.6) * .75);
+  }
+  .strata figcaption .rust{color:var(--accent)}
   @media (max-width:560px){
     figure.strata{width:calc(100% - 40px)}
   }
@@ -164,6 +181,14 @@
   .areas-line{font-size:17px;color:var(--ink-2);margin:36px 0 0}
   .areas-line .k{font-family:var(--mono);font-size:12.5px;margin-right:10px}
   .areas-line .rust{color:var(--accent)}
+  .finding{margin-top:40px;max-width:42em}
+  .finding .k{font-family:var(--mono);font-size:12.5px;margin:0 0 12px}
+  .finding .k a{color:var(--accent);text-decoration-color:var(--link-rule)}
+  .finding p.body{font-size:19px;line-height:1.62;margin:0}
+  .finding p.body b{font-weight:700}
+  .lab-line{margin-top:32px;max-width:42em;font-size:18px;line-height:1.62;color:var(--ink-2)}
+  .lab-line b{color:var(--ink);font-weight:700}
+  .program-line{color:var(--ink-2);font-size:16px;margin:24px 0 0}
   .current{margin-top:48px}
   .work-rows{border-top:1px solid var(--rule)}
   .work-row{
@@ -286,7 +311,7 @@
       <h1>Hidden Layer</h1>
       <p class="mission">Studying the hidden topology of intelligence.</p>
     </div>
-    <figure class="strata" data-strata="hero" aria-hidden="true"></figure>
+    <figure class="strata" data-strata="hero"><figcaption><span class="rust">fig. 1</span> strata in section</figcaption></figure>
     <div class="wrap">
       <div class="dual">
         <div>
@@ -298,18 +323,23 @@
           <p>The <b>hidden layer</b> around the model: collaboration, trust, and interaction, the summaries and handoffs between people and agents, and the harness and stack underneath. Scaffolding, tools, memory, interfaces, evaluation.</p>
         </div>
       </div>
-      <p class="areas-line"><span class="k">research interests</span> AI-human collaboration <span class="rust">/</span> alignment <span class="rust">/</span> interpretability <span class="rust">/</span> emergent phenomena</p>
+      <p class="areas-line"><span class="k">research interests</span> <a href="#/research" data-goto="research" data-anchor="project-collaboration">AI-human collaboration</a> <span class="rust">/</span> <a href="#/research" data-goto="research" data-anchor="project-alignment">alignment</a> <span class="rust">/</span> <a href="#/research" data-goto="research" data-anchor="project-interpretability">interpretability</a> <span class="rust">/</span> <a href="#/research" data-goto="research" data-anchor="project-emergent">emergent phenomena</a></p>
+      <p class="lab-line"><b>The lab is itself an experiment</b> in human-agent collaboration: direction and judgment human, execution overnight by agents, verification shared. Delegation, review, rejection, and intervention are part of the research record, kept in the <a href="https://github.com/lfhvn/hidden-layer/tree/selves-pilots/selves" target="_blank" rel="noopener">operations record</a>.</p>
+      <div class="finding">
+        <p class="k"><a href="https://github.com/lfhvn/hidden-layer/blob/selves-pilots/selves/FINDINGS.md" target="_blank" rel="noopener">latest finding / campaign 01</a></p>
+        <p class="body"><b>Position is more important than truth.</b> In two local models, correct subtotals sat visible on the page and one false grand total placed last flipped right answers to wrong: 90 of 96 to 12 of 96, and 94 of 96 to 9 of 96. The models were told to ignore the summary.</p>
+      </div>
     </div>
 
     <div class="wrap current">
       <p class="label">current work</p>
       <div class="work-rows">
-        <a class="work-row" href="#/research" data-goto="research"><span class="t">From Knowledge to Agency</span><span class="meta">alignment <span class="rust">/</span> active</span></a>
-        <a class="work-row" href="#/research" data-goto="research"><span class="t">Last Words, Passing On, Soup</span><span class="meta">interpretability <span class="rust">/</span> active</span></a>
-        <a class="work-row" href="#/research" data-goto="research"><span class="t">The Commons</span><span class="meta">emergent phenomena <span class="rust">/</span> active, not yet citable</span></a>
-        <a class="work-row" href="#/research" data-goto="research"><span class="t">Cost-matched multi-agent studies</span><span class="meta">AI-human collaboration <span class="rust">/</span> queued</span></a>
+        <a class="work-row" href="https://github.com/lfhvn/hidden-layer/tree/selves-pilots/selves/campaigns" target="_blank" rel="noopener"><span class="t">From Knowledge to Agency</span><span class="meta">alignment <span class="rust">/</span> active</span></a>
+        <a class="work-row" href="https://github.com/lfhvn/hidden-layer/blob/selves-pilots/selves/passing_on/WRITEUP.md" target="_blank" rel="noopener"><span class="t">Last Words, Passing On, Soup</span><span class="meta">interpretability <span class="rust">/</span> active</span></a>
+        <a class="work-row" href="https://github.com/lfhvn/hidden-layer/tree/selves-pilots/selves/commons" target="_blank" rel="noopener"><span class="t">The Commons</span><span class="meta">emergent phenomena <span class="rust">/</span> active</span></a>
+        <a class="work-row" href="https://github.com/lfhvn/hidden-layer/blob/selves-pilots/selves/CAMPAIGNS.md" target="_blank" rel="noopener"><span class="t">Cost-matched multi-agent studies</span><span class="meta">AI-human collaboration <span class="rust">/</span> queued</span></a>
       </div>
-      <p class="home-note">Lab notes publish on <a href="https://readthehiddenlayer.substack.com/" target="_blank" rel="noopener">Substack</a> as the work holds up.</p>
+      <p class="home-note">Lab notes publish on <a href="https://readthehiddenlayer.substack.com/" target="_blank" rel="noopener">Substack</a> when a result is verified. First essay Jan 3.</p>
     </div>
   </section>
 
@@ -319,27 +349,27 @@
       <h1>Research</h1>
       <p class="standfirst" style="margin-top:0">Current projects, each mapped to the interest it serves. Everything is public and in progress, code, data, and dead ends included.</p>
     </div>
-    <figure class="strata" data-strata="research" aria-hidden="true"></figure>
+    <figure class="strata" data-strata="research"><figcaption><span class="rust">fig. 2</span> strata in section</figcaption></figure>
     <div class="index-grid" style="margin-top:40px">
-      <a class="entry" href="https://github.com/lfhvn/hidden-layer/pull/53" target="_blank" rel="noopener">
+      <a class="entry" id="project-alignment" href="https://github.com/lfhvn/hidden-layer/tree/selves-pilots/selves/campaigns" target="_blank" rel="noopener">
         <p class="area">campaign 01 / alignment</p>
         <h3>From Knowledge to Agency</h3>
-        <p class="sf">How cost displays, summaries, and reputation tallies govern agent decisions. So far: the order of a cost list flips optimal choices, explicit expected costs fix them, a wrong analyst table is followed anyway, and the last summary wins. First essay in preparation.</p>
+        <p class="sf">How cost displays, summaries, and reputation tallies govern agent decisions. So far: the order of a cost list flips optimal choices, explicit expected costs fix them, a wrong analyst table is followed anyway, and the last summary wins.</p>
         <p class="foot"><span class="status">active, Dec 29 to Jan 5</span></p>
       </a>
-      <a class="entry" href="https://github.com/lfhvn/hidden-layer/pull/53" target="_blank" rel="noopener">
+      <a class="entry" id="project-interpretability" href="https://github.com/lfhvn/hidden-layer/blob/selves-pilots/selves/passing_on/WRITEUP.md" target="_blank" rel="noopener">
         <p class="area">selves pilots / interpretability</p>
         <h3>Last Words, Passing On, Soup</h3>
         <p class="sf">What agent lineages keep, pass on, and lose across generations: future-self effects, community convergence, and preservation as a post-training and reasoning effect. Pre-registered pilots, with results and limits in the open.</p>
         <p class="foot"><span class="status">active</span></p>
       </a>
-      <a class="entry" href="https://github.com/lfhvn/hidden-layer/pull/53" target="_blank" rel="noopener">
+      <a class="entry" id="project-emergent" href="https://github.com/lfhvn/hidden-layer/tree/selves-pilots/selves/commons" target="_blank" rel="noopener">
         <p class="area">population 13 / emergent phenomena</p>
         <h3>The Commons</h3>
-        <p class="sf">How the wording of a shared-resource rule changes survival, births, and concentration in a population of agents. In progress; the raw journals are not committed yet, so the results are not citable until they are.</p>
-        <p class="foot"><span class="status">active, not yet citable</span></p>
+        <p class="sf">How the wording of a shared-resource rule changes survival, births, and concentration in a population of agents. Results publish with their raw journals, run by run.</p>
+        <p class="foot"><span class="status">active</span></p>
       </a>
-      <a class="entry" href="https://github.com/lfhvn/hidden-layer" target="_blank" rel="noopener">
+      <a class="entry" id="project-collaboration" href="https://github.com/lfhvn/hidden-layer/blob/selves-pilots/selves/CAMPAIGNS.md" target="_blank" rel="noopener">
         <p class="area">phase 1 / AI-human collaboration</p>
         <h3>Cost-matched multi-agent studies</h3>
         <p class="sf">Do ensembles of agents outperform a single agent given the same budget, or does coordination eat the gains? The orchestration ladder, and the lab&rsquo;s first preprint target, queued behind the current campaigns.</p>
@@ -360,26 +390,29 @@
   <section class="view" id="view-writing">
     <div class="wrap head">
       <h1>Writing</h1>
-      <p class="standfirst" style="margin-top:0">Lab notes, published as the work holds up. Experiment write-ups, null results, and essays, free on Substack.</p>
+      <p class="standfirst" style="margin-top:0">Lab notes on Substack: experiment write-ups, null results, and essays, published when a result is verified and committed.</p>
     </div>
-    <figure class="strata" data-strata="writing" aria-hidden="true"></figure>
+    <figure class="strata" data-strata="writing"><figcaption><span class="rust">fig. 3</span> strata in section</figcaption></figure>
 
     <div class="wrap" style="padding-top:36px;padding-bottom:4px">
-      <p class="label">in preparation</p>
+      <p class="label">forthcoming</p>
     </div>
     <div class="index-grid">
-      <a class="entry" href="https://github.com/lfhvn/hidden-layer" target="_blank" rel="noopener">
+      <a class="entry" href="https://github.com/lfhvn/hidden-layer/blob/selves-pilots/selves/FINDINGS.md" target="_blank" rel="noopener">
         <p class="area">campaign 01 / alignment</p>
         <h3>From Knowledge to Agency</h3>
         <p class="sf">Give an agent the true costs and it should choose well. Reorder the list, change who vouches for the numbers, and the choice moves. The last summary wins. Knowing is not the same as acting, for agents either.</p>
-        <p class="foot"><span class="status">first essay in preparation</span></p>
+        <p class="foot"><span class="status">first essay, Jan 3</span></p>
       </a>
-      <a class="entry" href="https://github.com/lfhvn/hidden-layer" target="_blank" rel="noopener">
+      <a class="entry" href="https://github.com/lfhvn/hidden-layer/blob/selves-pilots/selves/passing_on/WRITEUP.md" target="_blank" rel="noopener">
         <p class="area">selves pilots / interpretability</p>
         <h3>What an agent says about itself</h3>
         <p class="sf">Last Words, Passing On, and Soup: what agent lineages keep, pass on, and lose across generations, and whether agent self-description survives contact with behaviour.</p>
-        <p class="foot"><span class="status">in preparation</span></p>
+        <p class="foot"><span class="status">pilot write-up public</span></p>
       </a>
+    </div>
+    <div class="wrap">
+      <p class="program-line">Program and queue: <a href="https://github.com/lfhvn/hidden-layer/blob/selves-pilots/selves/CAMPAIGNS.md" target="_blank" rel="noopener">campaigns index</a>.</p>
     </div>
 
     <div class="wrap block" style="padding-bottom:24px">
@@ -397,23 +430,23 @@
     <div class="wrap head">
       <h1>About</h1>
     </div>
-    <figure class="strata" data-strata="about" aria-hidden="true"></figure>
+    <figure class="strata" data-strata="about"><figcaption><span class="rust">fig. 4</span> strata in section</figcaption></figure>
 
     <div class="wrap block" style="padding-top:36px">
       <div class="prose">
         <p>Hidden Layer takes its name twice. In a neural network, the hidden layer is what you can&rsquo;t see from the input or the output: activations, neurons, and internal representations. Around the model sits another hidden layer, just as consequential: collaboration, trust, and interaction, the summaries and handoffs between people and agents, and the harness and stack underneath. The lab studies both, and where they meet.</p>
-        <p>Experiments run overnight; results, code, and dead ends go in a <a href="https://github.com/lfhvn/hidden-layer" target="_blank" rel="noopener">public repository</a>. Current work is under <a href="#/research" data-goto="research">Research</a>; write-ups publish as <a href="#/writing" data-goto="writing">lab notes</a>.</p>
+        <p>Experiments run overnight; results, code, and dead ends go in a <a href="https://github.com/lfhvn/hidden-layer" target="_blank" rel="noopener">public repository</a>.</p>
       </div>
       <p class="director">Director: <a href="https://lhm.works" target="_blank" rel="noopener">Leif Martinson</a></p>
     </div>
 
     <div class="wrap block" style="padding-bottom:24px">
       <h2>Who does what</h2>
-      <p class="note">What is human, what is agent, what is checked by both.</p>
+      <p class="note">The lab is itself an experiment in human-agent collaboration, and its operation is part of the research record: <a href="https://github.com/lfhvn/hidden-layer/tree/selves-pilots/selves" target="_blank" rel="noopener">operations record</a>.</p>
       <div class="ledger">
         <div class="row">
           <div class="k">human<span>direction and judgment</span></div>
-          <div class="v">Questions, design calls, what counts as a result, final say on publication.</div>
+          <div class="v">Questions, design calls, what counts as a result, what gets rejected, final say on publication.</div>
         </div>
         <div class="row">
           <div class="k">agents<span>overnight execution</span></div>
@@ -421,7 +454,7 @@
         </div>
         <div class="row">
           <div class="k">both<span>verification</span></div>
-          <div class="v">Citations checked, numbers traced to committed files, unsupported work deleted.</div>
+          <div class="v">Citations checked, numbers traced to committed files, unsupported work deleted, interventions recorded.</div>
         </div>
       </div>
     </div>
@@ -468,7 +501,13 @@
   }
   buttons.forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.view, true); }); });
   Array.prototype.forEach.call(document.querySelectorAll('[data-goto]'), function(a){
-    a.addEventListener('click', function(e){ e.preventDefault(); show(a.dataset.goto, true); });
+    a.addEventListener('click', function(e){
+      e.preventDefault(); show(a.dataset.goto, true);
+      if(a.dataset.anchor){
+        var target = document.getElementById(a.dataset.anchor);
+        if(target) requestAnimationFrame(function(){ target.scrollIntoView({block:'start'}); });
+      }
+    });
   });
   window.addEventListener('popstate', function(){ show(location.hash.replace('#/','') || 'home', false); });
   if(location.hash.indexOf('#/') === 0) show(location.hash.replace('#/','') || 'home', false);
